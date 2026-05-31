@@ -1,0 +1,8 @@
+.tag {
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 11px;
+  color: var(--c-accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
