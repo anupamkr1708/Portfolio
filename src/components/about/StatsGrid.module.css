@@ -1,0 +1,35 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.widget {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.value {
+  font-family: var(--font-syne), sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1;
+}
+
+.suffix {
+  color: var(--c-accent);
+}
+
+.label {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 13px;
+  color: var(--c-muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

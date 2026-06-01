@@ -24,49 +24,59 @@ const dmMono = DM_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://anupamkumar.dev'),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://anupamkumar.dev'
+  ),
   title: {
-    default: 'Anupam Kumar - AI Engineer & Full-Stack Developer',
+    default:
+      'Anupam Kumar — AI & Platform Engineer | LLMs | RAG Pipelines',
     template: '%s | Anupam Kumar',
   },
   description:
-    'Production AI Engineer specializing in Graph-RAG systems, agentic AI, and full-stack SaaS development. Built 4 production systems with 0% hallucination rate and 0.94 context recall.',
+    'AI Engineer specializing in LLM applications, retrieval systems, AI platforms, backend engineering, observability, and production-grade intelligent systems.',
   keywords: [
     'AI Engineer',
-    'ML Engineer',
-    'Graph-RAG',
+    'Graph RAG',
     'Agentic AI',
-    'Full-Stack Developer',
-    'Next.js',
-    'Python',
+    'LangGraph',
+    'CrewAI',
+    'Neo4j',
+    'FAISS',
     'FastAPI',
-    'LangChain',
+    'IIITM Gwalior',
+    'Nupryx AI',
+    'RAGAS',
     'Production AI',
+    'Machine Learning',
+    'LangChain',
+    'Vector Databases',
+    'Knowledge Graphs',
   ],
-  authors: [{ name: 'Anupam Kumar', url: 'https://anupamkumar.dev' }],
+  authors: [{ name: 'Anupam Kumar', url: 'https://github.com/anupamkr1708' }],
   creator: 'Anupam Kumar',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://anupamkumar.dev',
+    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://anupamkumar.dev',
     siteName: 'Anupam Kumar Portfolio',
-    title: 'Anupam Kumar - AI Engineer & Full-Stack Developer',
+    title: 'Anupam Kumar — AI Systems Engineer',
     description:
-      'Production AI Engineer specializing in Graph-RAG systems, agentic AI, and full-stack SaaS development.',
+      'Production AI engineer specializing in Graph-RAG systems, Agentic AI pipelines, and enterprise AI infrastructure. IIITM Gwalior 2025. Founder of Nupryx AI. 0% hallucination rate.',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Anupam Kumar - AI Engineer Portfolio',
+        alt: 'Anupam Kumar — AI Systems Engineer',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Anupam Kumar - AI Engineer & Full-Stack Developer',
+    creator: '@anupamkumar',
+    title: 'Anupam Kumar — AI Systems Engineer',
     description:
-      'Production AI Engineer specializing in Graph-RAG systems, agentic AI, and full-stack SaaS development.',
+      'Production AI engineer specializing in Graph-RAG systems, Agentic AI pipelines, and enterprise AI infrastructure.',
     images: ['/og-image.png'],
   },
   robots: {
@@ -80,31 +90,59 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  alternates: {
+    canonical: process.env.NEXT_PUBLIC_SITE_URL || 'https://anupamkumar.dev',
+  },
 }
 
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Anupam Kumar',
-  jobTitle: 'AI Engineer',
+  jobTitle: 'AI Systems Engineer',
+  email: 'anupraj1620@gmail.com',
   description:
-    'Production AI Engineer specializing in Graph-RAG systems, agentic AI, and full-stack SaaS development',
-  url: 'https://anupamkumar.dev',
+    'Production AI engineer specializing in Graph-RAG systems, Agentic AI pipelines, and enterprise AI infrastructure. Founder of Nupryx AI.',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://anupamkumar.dev',
+  alumniOf: {
+    '@type': 'EducationalOrganization',
+    name: 'IIIT Gwalior',
+    sameAs: 'https://www.iiitm.ac.in',
+  },
   sameAs: [
-    'https://github.com/anupamkumar',
-    'https://linkedin.com/in/anupamkumar',
+    'https://github.com/anupamkr1708',
+    'https://linkedin.com/in/anup-kumar-sharma-142931253/',
   ],
   knowsAbout: [
-    'Artificial Intelligence',
-    'Machine Learning',
-    'Graph-RAG',
+    'Graph-RAG Systems',
     'Agentic AI',
-    'Full-Stack Development',
-    'Python',
+    'LangGraph',
+    'CrewAI',
+    'Neo4j',
+    'FAISS',
+    'Vector Databases',
+    'Knowledge Graphs',
     'FastAPI',
+    'Python',
+    'Machine Learning',
+    'RAGAS Evaluation',
+    'Production AI Infrastructure',
     'Next.js',
-    'React',
+    'TypeScript',
   ],
+}
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://anupamkumar.dev',
+  name: 'Anupam Kumar Portfolio',
+  description:
+    'Portfolio of Anupam Kumar, AI Systems Engineer specializing in Graph-RAG, Agentic AI, and production AI infrastructure.',
+  author: {
+    '@type': 'Person',
+    name: 'Anupam Kumar',
+  },
 }
 
 export default function RootLayout({
@@ -118,6 +156,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
       </head>
       <body>{children}</body>

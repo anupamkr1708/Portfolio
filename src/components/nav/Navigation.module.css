@@ -1,0 +1,220 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.5rem 2rem;
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+  transform: translateY(-60px);
+}
+
+.scrolled {
+  background-color: rgba(3, 3, 5, 0.85);
+  backdrop-filter: blur(20px);
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--font-syne), sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--c-accent);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.logo:hover {
+  opacity: 0.8;
+}
+
+.links {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.link {
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--c-muted);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s ease;
+  text-transform: uppercase;
+}
+
+.link:hover {
+  color: var(--c-text);
+}
+
+.link.active {
+  color: var(--c-accent);
+}
+
+.link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--c-accent);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.hireButton {
+  background: var(--c-accent);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.hireButton:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.githubLink {
+  color: var(--c-muted);
+  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+.githubLink:hover {
+  color: var(--c-text);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.hamburgerLine {
+  width: 24px;
+  height: 2px;
+  background: var(--c-text);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.hamburger.open .hamburgerLine:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.open .hamburgerLine:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open .hamburgerLine:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--c-void);
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.drawer.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.drawerLink {
+  font-family: var(--font-syne), sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--c-muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.drawer.open .drawerLink {
+  animation: slideIn 0.5s ease forwards;
+}
+
+.drawer.open .drawerLink:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.drawer.open .drawerLink:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.drawer.open .drawerLink:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.drawer.open .drawerLink:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.drawer.open .drawerLink:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.drawer.open .drawerLink:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+.drawerLink:hover,
+.drawerLink.active {
+  color: var(--c-accent);
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .links {
+    display: none;
+  }
+
+  .hireButton {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}

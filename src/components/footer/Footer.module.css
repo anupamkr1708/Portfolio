@@ -1,0 +1,166 @@
+.footer {
+  position: relative;
+
+  margin-top: 120px;
+
+  padding: 48px 0;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent,
+      rgba(255, 255, 255, 0.015)
+    );
+}
+
+.container {
+  max-width: 1400px;
+
+  margin: 0 auto;
+  padding: 0 2rem;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 2rem;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.logo {
+  font-family: var(--font-syne), sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+
+  color: var(--c-accent);
+
+  letter-spacing: -0.03em;
+}
+
+.role {
+  font-family: var(--font-dm-mono), monospace;
+
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  color: var(--c-muted);
+}
+
+.center {
+  text-align: center;
+}
+
+.copyright {
+  font-family: var(--font-dm-sans), sans-serif;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  color: rgba(240, 238, 232, 0.85);
+}
+
+.education {
+  margin-top: 6px;
+
+  font-family: var(--font-dm-mono), monospace;
+
+  font-size: 11px;
+  letter-spacing: 0.08em;
+
+  color: var(--c-muted);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.link {
+  position: relative;
+
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+
+  color: var(--c-muted);
+
+  text-decoration: none;
+
+  transition: all 0.25s ease;
+}
+
+.link::after {
+  content: '';
+
+  position: absolute;
+
+  left: 0;
+  bottom: -4px;
+
+  width: 0;
+  height: 1px;
+
+  background: var(--c-accent);
+
+  transition: width 0.25s ease;
+}
+
+.link:hover {
+  color: var(--c-text);
+}
+
+.link:hover::after {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+
+    text-align: center;
+  }
+
+  .left,
+  .center,
+  .right {
+    align-items: center;
+  }
+
+  .right {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer {
+    margin-top: 80px;
+    padding: 40px 0;
+  }
+
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .copyright {
+    font-size: 13px;
+  }
+
+  .link {
+    font-size: 13px;
+  }
+}

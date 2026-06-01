@@ -43,3 +43,6 @@ Thumbs.db
 # Bundle Analyzer
 .next/analyze
 docs
+public/sitemap.xml
+public/sitemap-0.xml
+public/robots.txt

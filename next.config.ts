@@ -1,7 +1,10 @@
+// Performance Optimization: Bundle analyzer, image optimization, compression
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
+  compress: true,
   typescript: {
     ignoreBuildErrors: false,
   },

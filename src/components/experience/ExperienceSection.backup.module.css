@@ -1,0 +1,196 @@
+.section {
+  padding: 6rem 0;
+  background: var(--c-deep);
+  position: relative;
+  overflow: hidden;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.timeline {
+  margin-top: 4rem;
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--c-accent), var(--c-accent2), var(--c-teal));
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(232, 98, 42, 0.3);
+}
+
+.timelineItem {
+  position: relative;
+  margin-bottom: 3rem;
+  padding-left: 2rem;
+}
+
+.marker {
+  position: absolute;
+  left: -2rem;
+  top: 0.5rem;
+  width: 14px;
+  height: 14px;
+  background: var(--c-accent);
+  border-radius: 50%;
+  border: 3px solid var(--c-deep);
+  box-shadow: 0 0 0 6px var(--c-accent-dim), 0 0 20px rgba(232, 98, 42, 0.5);
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.timelineItem:hover .marker {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 8px var(--c-accent-dim), 0 0 30px rgba(232, 98, 42, 0.8);
+}
+
+.content {
+  background: rgba(13, 15, 26, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--c-accent), var(--c-teal));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.timelineItem:hover .content {
+  border-color: var(--c-border-bright);
+  background: rgba(20, 24, 39, 0.8);
+  transform: translateX(4px);
+}
+
+.timelineItem:hover .content::before {
+  opacity: 1;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.position {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--c-text);
+  font-family: var(--font-syne);
+}
+
+.duration {
+  font-size: 0.875rem;
+  color: var(--c-accent);
+  font-family: var(--font-dm-mono);
+  white-space: nowrap;
+  padding: 0.25rem 0.75rem;
+  background: var(--c-accent-dim);
+  border-radius: 6px;
+}
+
+.organization {
+  font-size: 1.0625rem;
+  color: var(--c-teal);
+  margin-bottom: 1.25rem;
+  font-weight: 500;
+}
+
+.achievements {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.achievements li {
+  position: relative;
+  padding-left: 1.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--c-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  transition: color 0.2s ease;
+}
+
+.achievements li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--c-accent);
+  font-weight: 700;
+}
+
+.timelineItem:hover .achievements li {
+  color: var(--c-text);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 4rem 0;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .timeline {
+    padding-left: 1.5rem;
+  }
+
+  .timelineItem {
+    padding-left: 1.5rem;
+  }
+
+  .marker {
+    left: -1.5rem;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .position {
+    font-size: 1.125rem;
+  }
+
+  .content {
+    padding: 1.5rem;
+  }
+}
