@@ -26,7 +26,7 @@ const contacts = [
     icon: Link,
     label: 'LinkedIn',
     value: 'linkedin.com/in/anup-kumar',
-    href: 'https://linkedin.com/in/anup-kumar-sharma-142931253/',
+    href: 'https://www.linkedin.com/in/anupam-kumar-142931253/',
     color: '#14b8a6',
   },
   {

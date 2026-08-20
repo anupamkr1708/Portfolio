@@ -4,28 +4,26 @@ import { motion } from 'framer-motion'
 
 const experiences = [
   {
-    title: 'AI Engineer',
-    organization: 'Yahweh Innovations — AI Solutions & Consulting',
+    title: 'Freelance AI Engineer',
+    organization: 'Independent Contractor',
     location: 'Remote',
-    date: 'Apr 2025 – Dec 2025',
+    date: 'Apr 2026 – Present',
     color: '#e8622a',
     bullets: [
-      'Built and deployed a production-grade chatbot and knowledge retrieval platform serving 10,000+ monthly requests across enterprise clients.',
-      'Reduced average query resolution time from 45 seconds to 29 seconds through retrieval optimization and backend performance improvements.',
-      'Automated customer support, onboarding, and audit workflows processing 500+ tasks daily while reducing manual effort by 55%.',
-      'Delivered an OCR-powered real-estate audit platform achieving 95%+ extraction accuracy and reducing processing time from days to minutes.',
+      'Built multi-domain RAG retrieval systems for legal and enterprise knowledge bases using LangChain and FAISS, raising benchmark retrieval accuracy from 71% to 88% across a 25K+ document corpus.',
+      'Designed multilingual AI voice agents spanning 4 Indian languages, integrating voice AI, the WhatsApp Business API, and CRM workflows to automate scheduling and client follow-ups end-to-end.',
     ],
   },
   {
-    title: 'Independent AI Consultant',
-    organization: 'Freelance AI & Automation Projects',
+    title: 'AI Engineer — Applied AI & Backend Systems',
+    organization: 'Yahweh Innovations — AI Solutions & Consulting',
     location: 'Remote',
-    date: 'May 2024 – Jul 2024',
+    date: 'Apr 2025 – Dec 2025',
     color: '#14b8a6',
     bullets: [
-      'Developed custom AI automation solutions and backend systems for small businesses and independent clients.',
-      'Built data processing pipelines, REST APIs, and workflow automation tools tailored to client requirements.',
-      'Managed end-to-end project delivery including solution design, implementation, deployment, and client support.',
+      'Owned end-to-end delivery of production RAG knowledge platforms for 5 enterprise clients, automating support and onboarding for 10K+ monthly AI requests.',
+      'Engineered multi-service FastAPI backends on AWS with Docker and Redis, adding async processing and CI/CD automation that doubled deployment throughput and cut release cycles to minutes.',
+      'Delivered an AI document-intelligence pipeline for lease audits, achieving 94.6%+ accuracy across 150+ documents and trimming turnaround time to 15 minutes.',
     ],
   },
 ]

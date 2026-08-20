@@ -111,7 +111,7 @@ const personSchema = {
   },
   sameAs: [
     'https://github.com/anupamkr1708',
-    'https://linkedin.com/in/anup-kumar-sharma-142931253/',
+    'https://www.linkedin.com/in/anupam-kumar-142931253/',
   ],
   knowsAbout: [
     'Graph-RAG Systems',

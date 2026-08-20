@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 
 const technologies = [
+  'Backend Engineering',
   'Agentic AI',
   'Graph-RAG',
   'Multi-Agent Systems',
@@ -47,35 +48,45 @@ export function AboutSection() {
           "
         >
           <h3 className="text-2xl md:text-4xl font-bold text-white leading-relaxed mb-8">
-            Building{' '}
+            AI Engineer building systems that{' '}
             <span className="text-[#e8622a]">
-              production-grade AI systems
-            </span>{' '}
-            powered by{' '}
-            <span className="text-[#f5a623]">
-              Graph-RAG, Agentic AI,
-            </span>{' '}
-            and scalable backend engineering.
+              retrieve, reason, and act reliably
+            </span>
+            .
           </h3>
 
           <div className="space-y-6 text-lg text-gray-400 leading-relaxed">
 
             <p>
-              I&apos;m Anupam Kumar, an AI Engineer and Computer Science graduate from{' '}
+              I&apos;m Anupam Kumar, an AI Engineer and Computer Science
+              graduate from{' '}
               <span className="text-white font-semibold">
-                IIITM Gwalior
+                IIITM Gwalior (&apos;25)
               </span>
-              . My focus is building intelligent systems that combine large
-              language models, retrieval pipelines, autonomous agents, and
-              modern software engineering practices.
+              , working at the intersection of{' '}
+              <span className="text-white font-semibold">
+                applied AI and backend engineering
+              </span>{' '}
+              — RAG, agentic workflows, computer vision, and the
+              infrastructure that takes them from demo to production.
             </p>
 
             <p>
-              Over the past few years I&apos;ve worked across Graph-RAG,
-              multi-agent architectures, computer vision, backend systems,
-              and MLOps infrastructure. I enjoy taking ideas from research
-              papers and turning them into reliable products that can run in
-              production environments.
+              I&apos;ve built{' '}
+              <span className="text-white font-semibold">
+                production RAG platforms
+              </span>{' '}
+              for enterprise clients across legal, real estate, and
+              knowledge-management domains, engineered FastAPI backends on
+              AWS with Docker and Redis, and shipped document-intelligence
+              pipelines that process real documents at high accuracy —
+              systems tested against real usage, not just benchmarks.
+            </p>
+
+            <p>
+              I take on problems slightly beyond what I already know, break
+              them, and come back understanding them properly — because
+              that&apos;s how reliable systems get built.
             </p>
 
           </div>

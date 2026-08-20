@@ -15,10 +15,10 @@
 .nameAnupam,
 .nameKumar {
   font-family: var(--font-syne), sans-serif;
-  font-weight: 800;
-  font-size: clamp(60px, 8vw, 135px);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  font-size: clamp(40px, 4.2vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   margin: 0;
 }
 
@@ -175,7 +175,7 @@
 
   .nameAnupam,
   .nameKumar {
-    font-size: clamp(54px, 12vw, 100px);
+    font-size: clamp(36px, 9vw, 52px);
   }
 
   .specialization {

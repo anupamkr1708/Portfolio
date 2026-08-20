@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, RefObject } from 'react'
+import { useEffect, RefObject } from 'react'
 import { usePortfolioStore } from '@/store/usePortfolioStore'
 import styles from './VideoControls.module.css'
 
@@ -15,16 +15,6 @@ export function VideoControls({ videoRef }: VideoControlsProps) {
     toggleMute,
     togglePause,
   } = usePortfolioStore()
-
-  const [showSoundHint, setShowSoundHint] = useState(true)
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowSoundHint(false)
-    }, 3500)
-
-    return () => clearTimeout(timer)
-  }, [])
 
   useEffect(() => {
     const video = videoRef.current
@@ -66,7 +56,7 @@ export function VideoControls({ videoRef }: VideoControlsProps) {
         </button>
 
         <button
-          className={styles.iconButton}
+          className={videoMuted ? `${styles.iconButton} ${styles.iconButtonAttention}` : styles.iconButton}
           onClick={toggleMute}
           aria-label={videoMuted ? 'Enable sound' : 'Mute sound'}
         >
@@ -82,9 +72,9 @@ export function VideoControls({ videoRef }: VideoControlsProps) {
         </button>
       </div>
 
-      {showSoundHint && videoMuted && (
+      {videoMuted && (
         <div className={styles.soundHint}>
-          Enable sound for the full experience
+          Click for sound ↗
         </div>
       )}
     </>

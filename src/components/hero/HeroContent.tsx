@@ -62,7 +62,7 @@ export function HeroContent() {
           delay: 1.4,
         }}
       >
-        LLMs • RAG Pipelines • AI Platforms
+        Backend Engineering • AGENTIC AI • RAG • PRODUCTION AI
       </motion.div>
 
       <motion.p

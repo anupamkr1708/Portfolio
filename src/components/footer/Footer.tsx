@@ -34,7 +34,7 @@ export function Footer() {
           </a>
 
           <a
-            href="https://linkedin.com/in/anup-kumar-sharma-142931253/"
+            href="https://www.linkedin.com/in/anupam-kumar-142931253/"
             target="_blank"
             rel="noopener noreferrer"
             className={styles.link}

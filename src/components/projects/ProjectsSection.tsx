@@ -14,7 +14,7 @@ const projects = [
 
     achievements: [
       'Hybrid retrieval system combining FAISS, BM25, RRF Fusion, and Cross-Encoder Reranking',
-      '0.94 RAGAS Context Recall, 0% hallucination rate and 100% grounded-answer benchmark performance',
+      '0.94 RAGAS Context Recall, 0.92 context precision and 89.8% grounded-answer benchmark performance',
       'Seven-layer intelligent caching architecture using Redis and semantic cache matching',
       '0.94 RAGAS Context Recall with continuous evaluation tracking',
       'Prometheus, Grafana, and MLflow powered observability and monitoring'
@@ -35,7 +35,7 @@ const projects = [
       'RAGAS'
     ],
 
-    liveUrl: '',
+    liveUrl: 'https://aether-cv.vercel.app/',
     githubUrl: 'https://github.com/anupamkr1708/AetherCV-Graph-RAG',
 
     gradient: 'from-orange-500 to-cyan-500',
@@ -50,7 +50,7 @@ const projects = [
   },
   {
     title: 'LeadBoost AI',
-    tagline: 'Production AI Lead Intelligence SaaS',
+    tagline: 'AI Lead Discovery & Intelligence Platform',
     description:  'Full-stack AI platform that automates lead discovery, enrichment, qualification, and personalized outreach through distributed processing, LLM-powered workflows, and scalable SaaS infrastructure.',
     achievements: [
       'Built multi-tenant SaaS architecture with authentication, subscriptions, and RBAC',
@@ -60,10 +60,10 @@ const projects = [
       'Containerized production deployment with Docker and PostgreSQL'
     ],
     tech: ['FastAPI','Celery','Redis','PostgreSQL','Docker','React','LangChain','Playwright'],
-    liveUrl: 'https://leadboost-ai.vercel.app',
+    liveUrl: 'https://lead-boost-saas.vercel.app/',
     githubUrl: 'https://github.com/anupamkr1708/LeadBoost-saas',
     gradient: 'from-green-500 to-cyan-500',
-    impactMetric: {  value: 80,label: 'Manual Effort Reduced',prefix: '' },
+    impactMetric: {  value: 88.5,label: 'Website Resolution success',prefix: '' },
     image: '/images/leadboost.png'
   },
   {
