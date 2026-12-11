@@ -24,6 +24,9 @@ const config: Config = {
         text: 'var(--c-text)',
         muted: 'var(--c-muted)',
         subtle: 'var(--c-subtle)',
+        system: 'var(--c-system)',
+        'system-dim': 'var(--c-system-dim)',
+        signal: 'var(--c-signal)',
       },
       fontFamily: {
         sans: ['var(--font-dm-sans)', 'system-ui', 'sans-serif'],
@@ -38,6 +41,27 @@ const config: Config = {
         xl: 'var(--spacing-xl)',
         '2xl': 'var(--spacing-2xl)',
         '3xl': 'var(--spacing-3xl)',
+      },
+      borderRadius: {
+        sm: 'var(--radius-sm)',
+        md: 'var(--radius-md)',
+        lg: 'var(--radius-lg)',
+        xl: 'var(--radius-xl)',
+      },
+      maxWidth: {
+        container: 'var(--container-max)',
+        narrow: 'var(--container-narrow)',
+      },
+      transitionDuration: {
+        instant: 'var(--dur-instant)',
+        fast: 'var(--dur-fast)',
+        base: 'var(--dur-base)',
+        slow: 'var(--dur-slow)',
+        cinematic: 'var(--dur-cinematic)',
+      },
+      transitionTimingFunction: {
+        out: 'var(--ease-out)',
+        emphasized: 'var(--ease-emphasized)',
       },
     },
   },

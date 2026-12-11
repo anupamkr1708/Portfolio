@@ -6,122 +6,81 @@ import styles from './HeroContent.module.css'
 
 export function HeroContent() {
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id)
-
-    if (element) {
-      element.scrollIntoView({
-        behavior: 'smooth',
-      })
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
     <div className={styles.content}>
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.5 }}
+        transition={{ duration: 0.7, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
       >
-        <SectionTag text="AI & PLATFORM ENGINEER" />
+        <SectionTag text="AI ENGINEER" />
       </motion.div>
 
       <div className={styles.nameContainer}>
         <motion.h1
-          className={styles.nameAnupam}
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{
-            duration: 1,
-            delay: 0.8,
-            ease: 'easeOut',
-          }}
+          className={styles.name}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          ANUPAM
-        </motion.h1>
-
-        <motion.h1
-          className={styles.nameKumar}
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{
-            duration: 1,
-            delay: 1,
-            ease: 'easeOut',
-          }}
-        >
-          Kumar
+          Anupam Kumar
         </motion.h1>
       </div>
+
+      <motion.p
+        className={styles.headline}
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.85, ease: [0.16, 1, 0.3, 1] }}
+      >
+        Building systems that retrieve, reason &amp; act.
+      </motion.p>
 
       <motion.div
         className={styles.specialization}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{
-          duration: 0.6,
-          delay: 1.4,
-        }}
+        transition={{ duration: 0.6, delay: 1.1 }}
       >
-        Backend Engineering • AGENTIC AI • RAG • PRODUCTION AI
+        Production AI · RAG · Agentic Systems · Backend Infrastructure
       </motion.div>
-
-      <motion.p
-        className={styles.description}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{
-          duration: 0.8,
-          delay: 1.7,
-        }}
-      >
-       Building production-ready AI platforms that combine LLMs, retrieval systems, observability, and scalable backend infrastructure to solve real-world business problems
-      </motion.p>
 
       <motion.div
         className={styles.trustLine}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{
-          duration: 0.6,
-          delay: 1.9,
-        }}
+        transition={{ duration: 0.6, delay: 1.3 }}
       >
-        IIITM Gwalior &apos;25 • Former AI Engineer at Yahweh Innovations
+        IIITM Gwalior &apos;25 &middot; AI Engineer, Freelance &mdash; previously Yahweh Innovations
       </motion.div>
 
       <motion.div
         className={styles.ctaRow}
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{
-          duration: 0.8,
-          delay: 2,
-        }}
+        transition={{ duration: 0.7, delay: 1.5, ease: [0.16, 1, 0.3, 1] }}
       >
-        <motion.button
+        <button
+          type="button"
           className={styles.ctaPrimary}
           onClick={() => scrollToSection('projects')}
-          whileHover={{
-            scale: 1.05,
-            y: -2,
-          }}
-          whileTap={{
-            scale: 0.95,
-          }}
+          data-cursor="link"
         >
-          Explore Projects
-        </motion.button>
+          View Selected Work
+        </button>
 
-        <motion.a
+        <a
           href="/resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
           className={styles.ctaGhost}
-          whileHover={{ scale: 1.05, y: -2 }}
-          whileTap={{ scale: 0.95 }}
+          data-cursor="link"
         >
-          View Resume ↗
-        </motion.a>
+          Download Resume ↗
+        </a>
       </motion.div>
     </div>
   )

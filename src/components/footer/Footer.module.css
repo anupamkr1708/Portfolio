@@ -22,10 +22,26 @@
   padding: 0 2rem;
 
   display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.top {
+  display: flex;
   justify-content: space-between;
   align-items: center;
 
   gap: 2rem;
+}
+
+.credit {
+  text-align: center;
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--c-subtle);
+  border-top: 1px solid var(--c-border);
+  padding-top: 1.75rem;
 }
 
 .left {
@@ -123,7 +139,7 @@
 }
 
 @media (max-width: 900px) {
-  .container {
+  .top {
     flex-direction: column;
 
     text-align: center;
