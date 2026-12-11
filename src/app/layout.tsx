@@ -44,7 +44,6 @@ export const metadata: Metadata = {
     'FAISS',
     'FastAPI',
     'IIITM Gwalior',
-    'Nupryx AI',
     'RAGAS',
     'Production AI',
     'Machine Learning',
@@ -61,7 +60,7 @@ export const metadata: Metadata = {
     siteName: 'Anupam Kumar Portfolio',
     title: 'Anupam Kumar — AI Systems Engineer',
     description:
-      'Production AI engineer specializing in Graph-RAG systems, Agentic AI pipelines, and enterprise AI infrastructure. IIITM Gwalior 2025. Founder of Nupryx AI. 0% hallucination rate.',
+      'Production AI engineer specializing in Graph-RAG systems, Agentic AI pipelines, and enterprise AI infrastructure. IIITM Gwalior 2025.',
     images: [
       {
         url: '/og-image.png',
@@ -102,7 +101,7 @@ const personSchema = {
   jobTitle: 'AI Systems Engineer',
   email: 'anupraj1620@gmail.com',
   description:
-    'Production AI engineer specializing in Graph-RAG systems, Agentic AI pipelines, and enterprise AI infrastructure. Founder of Nupryx AI.',
+    'Production AI engineer specializing in Graph-RAG systems, Agentic AI pipelines, and enterprise AI infrastructure.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://anupamkumar.dev',
   alumniOf: {
     '@type': 'EducationalOrganization',

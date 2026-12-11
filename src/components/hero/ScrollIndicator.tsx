@@ -2,10 +2,12 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
 import styles from './ScrollIndicator.module.css'
 
 export function ScrollIndicator() {
   const [visible, setVisible] = useState(true)
+  const reducedMotion = useReducedMotion()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -28,7 +30,7 @@ export function ScrollIndicator() {
         >
           <motion.div
             className={styles.line}
-            animate={{ y: [0, 10, 0] }}
+            animate={reducedMotion ? {} : { y: [0, 10, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
           >
             <div className={styles.dot} />

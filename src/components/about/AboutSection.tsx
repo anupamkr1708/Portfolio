@@ -1,126 +1,156 @@
 'use client'
 
+import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { RevealText, RevealItem } from '@/components/shared/RevealText'
 
-const technologies = [
-  'Backend Engineering',
-  'Agentic AI',
-  'Graph-RAG',
-  'Multi-Agent Systems',
-  'LangGraph',
-  'Knowledge Graphs',
-  'FastAPI',
-  'Computer Vision',
-  'MLOps',
-  'Neo4j',
-  'Vector Search',
-  'AWS',
-  'Docker',
+const buildAreas = [
+  {
+    title: 'RAG Systems',
+    detail: 'Hybrid retrieval, reranking, and citation-grounded generation over real document corpora.',
+  },
+  {
+    title: 'Agentic Workflows',
+    detail: 'Multi-step reasoning and tool-use pipelines designed to fail predictably, not silently.',
+  },
+  {
+    title: 'AI Document Systems',
+    detail: 'Extraction and audit pipelines built for accuracy against real, messy source documents.',
+  },
+  {
+    title: 'Backend Infrastructure',
+    detail: 'FastAPI services, async processing, and deployment pipelines that carry production traffic.',
+  },
+  {
+    title: 'Evaluation / Observability',
+    detail: 'RAGAS-based evaluation, tracing, and monitoring so system quality is measured, not assumed.',
+  },
+]
+
+const philosophy = [
+  'Problem',
+  'System decomposition',
+  'Retrieval / reasoning',
+  'Evaluation',
+  'Infrastructure',
+  'Observability',
+  'Iteration',
 ]
 
 export function AboutSection() {
+  const [activeArea, setActiveArea] = useState<number | null>(null)
+
   return (
-    <section id="about" className="py-24 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-3xl md:text-5xl font-black text-white mb-16 flex items-center gap-4 uppercase tracking-widest"
-        >
-          <span className="w-2 md:w-3 h-10 md:h-12 bg-gradient-to-r from-[#e8622a] to-[#f5a623] block rounded-r-lg" />
-          ABOUT
-        </motion.h2>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.15 }}
-          className="
-            backdrop-blur-md
-            rounded-2xl
-            p-8
-            md:p-12
-            border
-            border-white/10
-          "
-        >
-          <h3 className="text-2xl md:text-4xl font-bold text-white leading-relaxed mb-8">
-            AI Engineer building systems that{' '}
-            <span className="text-[#e8622a]">
-              retrieve, reason, and act reliably
-            </span>
-            .
-          </h3>
-
-          <div className="space-y-6 text-lg text-gray-400 leading-relaxed">
-
-            <p>
-              I&apos;m Anupam Kumar, an AI Engineer and Computer Science
-              graduate from{' '}
-              <span className="text-white font-semibold">
-                IIITM Gwalior (&apos;25)
-              </span>
-              , working at the intersection of{' '}
-              <span className="text-white font-semibold">
-                applied AI and backend engineering
-              </span>{' '}
-              — RAG, agentic workflows, computer vision, and the
-              infrastructure that takes them from demo to production.
-            </p>
-
-            <p>
-              I&apos;ve built{' '}
-              <span className="text-white font-semibold">
-                production RAG platforms
-              </span>{' '}
-              for enterprise clients across legal, real estate, and
-              knowledge-management domains, engineered FastAPI backends on
-              AWS with Docker and Redis, and shipped document-intelligence
-              pipelines that process real documents at high accuracy —
-              systems tested against real usage, not just benchmarks.
-            </p>
-
-            <p>
-              I take on problems slightly beyond what I already know, break
-              them, and come back understanding them properly — because
-              that&apos;s how reliable systems get built.
-            </p>
-
-          </div>
-
-          <div className="mt-10">
-            <h4 className="text-sm uppercase tracking-[0.25em] text-gray-500 mb-5">
-              Core Areas
-            </h4>
-
-            <div className="flex flex-wrap gap-3">
-              {technologies.map((tech) => (
-                <span
-                  key={tech}
-                  className="
-                    px-4
-                    py-2
-                    rounded-full
-                    text-sm
-                    border
-                    border-white/10
-                    bg-white/5
-                    text-gray-300
-                    hover:border-[#e8622a]/40
-                    hover:text-white
-                    transition-all
-                  "
-                >
-                  {tech}
-                </span>
-              ))}
+    <section id="about" className="relative py-28 md:py-36">
+      <div className="u-container">
+        <div className="grid grid-cols-12 gap-y-10 md:gap-x-12">
+          <div className="col-span-12 md:col-span-3">
+            <div className="sticky top-28 flex items-center gap-3 md:flex-col md:items-start md:gap-4">
+              <span className="u-label text-accent">01</span>
+              <span className="u-label">About</span>
+              <span className="hidden h-16 w-px bg-border-bright md:block" />
             </div>
           </div>
-        </motion.div>
 
+          <div className="col-span-12 md:col-span-9">
+            <RevealText
+              as="h2"
+              className="font-display text-[clamp(1.85rem,4vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-text"
+            >
+              AI Engineer building systems that retrieve, reason, and act reliably.
+            </RevealText>
+
+            <div className="mt-10 max-w-narrow space-y-5 text-[17px] leading-relaxed text-muted">
+              <RevealItem>
+                <p>
+                  I&apos;m Anupam Kumar, an AI Engineer and Computer Science graduate from{' '}
+                  <span className="font-medium text-text">IIITM Gwalior (&apos;25)</span>, working at
+                  the intersection of applied AI and backend engineering &mdash; RAG, agentic
+                  workflows, computer vision, and the infrastructure that takes them from demo to
+                  production.
+                </p>
+              </RevealItem>
+              <RevealItem delay={0.08}>
+                <p>
+                  I&apos;ve built production RAG platforms for enterprise clients across legal, real
+                  estate, and knowledge-management domains, engineered FastAPI backends on AWS with
+                  Docker and Redis, and shipped document-intelligence pipelines that process real
+                  documents at high accuracy &mdash; systems tested against real usage, not just
+                  benchmarks.
+                </p>
+              </RevealItem>
+              <RevealItem delay={0.16}>
+                <p>
+                  I build around retrieval quality, evaluation, latency, reliability, and
+                  deployment &mdash; not just model output.
+                </p>
+              </RevealItem>
+            </div>
+
+            {/* WHAT I BUILD */}
+            <div className="mt-16">
+              <RevealItem>
+                <h3 className="u-label mb-6 text-muted">What I Build</h3>
+              </RevealItem>
+
+              <div className="divide-y divide-border border-t border-b border-border">
+                {buildAreas.map((area, i) => (
+                  <RevealItem key={area.title} delay={i * 0.04}>
+                    <button
+                      type="button"
+                      className="group flex w-full items-center justify-between gap-6 py-5 text-left"
+                      onMouseEnter={() => setActiveArea(i)}
+                      onMouseLeave={() => setActiveArea(null)}
+                    >
+                      <div className="flex items-baseline gap-4">
+                        <span className="font-mono text-xs text-subtle">0{i + 1}</span>
+                        <span className="font-display text-lg font-semibold text-text transition-colors duration-fast md:text-xl">
+                          {area.title}
+                        </span>
+                      </div>
+
+                      <motion.span
+                        initial={false}
+                        animate={{
+                          opacity: activeArea === i ? 1 : 0,
+                          x: activeArea === i ? 0 : 12,
+                        }}
+                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                        className="hidden max-w-xs text-right text-sm text-muted md:block"
+                      >
+                        {area.detail}
+                      </motion.span>
+
+                      <span className="block text-sm text-muted md:hidden">{area.detail}</span>
+                    </button>
+                  </RevealItem>
+                ))}
+              </div>
+            </div>
+
+            {/* HOW I THINK */}
+            <div className="mt-20">
+              <RevealItem>
+                <h3 className="u-label mb-8 text-muted">How I Think</h3>
+              </RevealItem>
+
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-4">
+                {philosophy.map((step, i) => (
+                  <div key={step} className="flex items-center gap-2">
+                    <RevealItem delay={i * 0.06}>
+                      <span className="rounded-full border border-border-bright px-4 py-2 font-mono text-xs uppercase tracking-[0.08em] text-text">
+                        {step}
+                      </span>
+                    </RevealItem>
+                    {i < philosophy.length - 1 && (
+                      <span className="font-mono text-sm text-subtle">→</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )

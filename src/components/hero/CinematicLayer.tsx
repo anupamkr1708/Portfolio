@@ -2,27 +2,30 @@
 
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
 import styles from './CinematicLayer.module.css'
 
 export function CinematicLayer() {
   const mountRef = useRef<HTMLDivElement>(null)
   const [mounted, setMounted] = useState(false)
+  const reducedMotion = useReducedMotion()
 
   useEffect(() => {
     setMounted(true)
   }, [])
 
   useEffect(() => {
-    if (!mounted || !mountRef.current) return
+    if (!mounted || !mountRef.current || reducedMotion) return
 
+    const mount = mountRef.current
     const isMobile = window.innerWidth < 768
-    const particleCount = isMobile ? 40 : 120
+    const particleCount = isMobile ? 30 : 90
 
     const scene = new THREE.Scene()
 
     const camera = new THREE.PerspectiveCamera(
       75,
-      mountRef.current.clientWidth / mountRef.current.clientHeight,
+      mount.clientWidth / mount.clientHeight,
       0.1,
       100
     )
@@ -37,8 +40,8 @@ export function CinematicLayer() {
     renderer.setClearColor(0x000000, 0)
 
     renderer.setSize(
-      mountRef.current.clientWidth,
-      mountRef.current.clientHeight
+      mount.clientWidth,
+      mount.clientHeight
     )
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
@@ -46,7 +49,7 @@ export function CinematicLayer() {
     renderer.toneMapping = THREE.ACESFilmicToneMapping
     renderer.toneMappingExposure = 1.2
 
-    mountRef.current.appendChild(renderer.domElement)
+    mount.appendChild(renderer.domElement)
 
     const positions = new Float32Array(particleCount * 3)
     const colors = new Float32Array(particleCount * 3)
@@ -188,6 +191,8 @@ export function CinematicLayer() {
     const animate = () => {
       frameId = requestAnimationFrame(animate)
 
+      if (document.hidden) return
+
       const time = clock.getElapsedTime()
 
       const posAttr =
@@ -257,18 +262,15 @@ export function CinematicLayer() {
       })
 
       if (
-        mountRef.current &&
-        renderer.domElement.parentNode ===
-          mountRef.current
+        mount &&
+        renderer.domElement.parentNode === mount
       ) {
-        mountRef.current.removeChild(
-          renderer.domElement
-        )
+        mount.removeChild(renderer.domElement)
       }
     }
-  }, [mounted])
+  }, [mounted, reducedMotion])
 
-  if (!mounted) return null
+  if (!mounted || reducedMotion) return null
 
   return (
     <div

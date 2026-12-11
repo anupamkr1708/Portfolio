@@ -1,86 +1,97 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import {Mail,FileText,GitBranch,Link,} from 'lucide-react'
-import { SectionTag } from '@/components/shared/SectionTag'
-import { SectionHeading } from '@/components/shared/SectionHeading'
-import { FadeUp } from '@/components/shared/FadeUp'
-import styles from './ContactSection.module.css'
+import { Mail, FileText } from 'lucide-react'
+import { FaGithub, FaLinkedin } from 'react-icons/fa'
+import { RevealItem, RevealText } from '@/components/shared/RevealText'
+import { ContactForm } from './ContactForm'
 
-const contacts = [
+const links = [
   {
     icon: Mail,
     label: 'Email',
     value: 'anupraj1620@gmail.com',
     href: 'mailto:anupraj1620@gmail.com',
-    color: '#e8622a',
   },
   {
-    icon: GitBranch,
+    icon: FaGithub,
     label: 'GitHub',
     value: 'github.com/anupamkr1708',
     href: 'https://github.com/anupamkr1708',
-    color: '#f5a623',
   },
   {
-    icon: Link,
+    icon: FaLinkedin,
     label: 'LinkedIn',
-    value: 'linkedin.com/in/anup-kumar',
+    value: 'linkedin.com/in/anupam-kumar',
     href: 'https://www.linkedin.com/in/anupam-kumar-142931253/',
-    color: '#14b8a6',
   },
   {
     icon: FileText,
     label: 'Resume',
     value: 'Download CV',
     href: '/resume.pdf',
-    color: '#8b5cf6',
   },
 ]
 
 export function ContactSection() {
   return (
-    <section id="contact" className={styles.section}>
-      <div className={styles.container}>
-        <FadeUp>
-          <SectionTag text="GET IN TOUCH" />
-        </FadeUp>
+    <section id="contact" className="relative border-t border-border py-28 md:py-40">
+      <div className="u-container">
+        <div className="grid grid-cols-12 gap-y-14 md:gap-x-12">
+          <div className="col-span-12 md:col-span-7">
+            <RevealItem>
+              <span className="u-label text-accent">05 / Contact</span>
+            </RevealItem>
 
-        <FadeUp delay={0.1}>
-          <SectionHeading>Let&apos;s Connect</SectionHeading>
-        </FadeUp>
+            <RevealText
+              as="h2"
+              className="mt-4 font-display text-[clamp(2.1rem,5.5vw,4.25rem)] font-bold leading-[1.02] tracking-tight text-text"
+            >
+              Have a hard problem?
+            </RevealText>
 
-        <FadeUp delay={0.2}>
-          <p className={styles.subtitle}>
-            Open to AI engineering roles, Graph-RAG consulting, and technical collaborations.
-          </p>
-        </FadeUp>
+            <RevealItem delay={0.08}>
+              <p className="mt-6 max-w-md text-[16px] leading-relaxed text-muted">
+                I build production AI systems, retrieval pipelines, agentic workflows, and backend
+                infrastructure.
+              </p>
+            </RevealItem>
 
-        <div className={styles.grid}>
-          {contacts.map((contact, index) => (
-            <FadeUp key={contact.label} delay={0.3 + index * 0.1}>
-              <motion.a
-                href={contact.href}
-                target={contact.href.startsWith('http') ? '_blank' : undefined}
-                rel={contact.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                className={styles.card}
-                whileHover={{ y: -8, scale: 1.02 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+            <RevealItem delay={0.14}>
+              <a
+                href="mailto:anupraj1620@gmail.com"
+                data-cursor="link"
+                className="mt-10 inline-flex items-center gap-3 font-display text-2xl font-bold text-text transition-colors hover:text-accent md:text-3xl"
               >
-                <div className={styles.cardGlow} style={{ background: `radial-gradient(circle, ${contact.color}20 0%, transparent 70%)` }} />
-                <motion.div
-                  className={styles.iconWrapper}
-                  style={{ backgroundColor: `${contact.color}15`, borderColor: `${contact.color}40` }}
-                  whileHover={{ rotate: 360 }}
-                  transition={{ duration: 0.6 }}
-                >
-                  <contact.icon className={styles.icon} style={{ color: contact.color }} />
-                </motion.div>
-                <h3 className={styles.label}>{contact.label}</h3>
-                <p className={styles.value}>{contact.value}</p>
-              </motion.a>
-            </FadeUp>
-          ))}
+                Let&rsquo;s talk <span aria-hidden="true">→</span>
+              </a>
+            </RevealItem>
+
+            <div className="mt-16 grid grid-cols-2 gap-6">
+              {links.map((link, i) => (
+                <RevealItem key={link.label} delay={0.18 + i * 0.05}>
+                  <a
+                    href={link.href}
+                    target={link.href.startsWith('http') ? '_blank' : undefined}
+                    rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    data-cursor="link"
+                    className="group flex items-start gap-3"
+                  >
+                    <link.icon size={16} className="mt-0.5 text-subtle transition-colors group-hover:text-accent" />
+                    <span>
+                      <span className="block u-label text-subtle">{link.label}</span>
+                      <span className="block text-sm text-text">{link.value}</span>
+                    </span>
+                  </a>
+                </RevealItem>
+              ))}
+            </div>
+          </div>
+
+          <div className="col-span-12 md:col-span-5">
+            <RevealItem delay={0.1}>
+              <ContactForm />
+            </RevealItem>
+          </div>
         </div>
       </div>
     </section>
