@@ -1,34 +1,12 @@
-// Performance Optimization: Bundle analyzer, image optimization, compression
 import type { NextConfig } from 'next'
+import { resolve } from 'node:path'
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  compress: true,
-  typescript: {
-    ignoreBuildErrors: false,
-  },
-  images: {
-    formats: ['image/avif', 'image/webp'],
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'github.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'raw.githubusercontent.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'avatars.githubusercontent.com',
-      },
-    ],
-  },
+  // Pin the workspace root so stray lockfiles in parent folders (for example ~/package-lock.json) are ignored.
+  outputFileTracingRoot: resolve(process.cwd()),
+  images: { formats: ['image/avif', 'image/webp'] },
 }
 
-const withBundleAnalyzer = require('@next/bundle-analyzer')({
-  enabled: process.env.ANALYZE === 'true',
-})
-
-export default withBundleAnalyzer(nextConfig)
+export default nextConfig

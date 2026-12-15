@@ -1,0 +1,315 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1500" width="2400" height="1500" font-family="Inter, 'IBM Plex Sans', Manrope, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+<title id="t">Real-Time Detection and Dashboard Flow</title><desc id="d">From a captured packet to a row in the live table — and from that row to the per-flow drill-down; event names and payload fields are taken from main.py and the React components</desc>
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40,0 H0 V40" fill="none" stroke="#A8B3C7" stroke-opacity="0.07" stroke-width="1"/></pattern><marker id="ah-cyan" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#38D9E6"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#A78BFA"/></marker><marker id="ah-orange" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#FBBF24"/></marker><marker id="ah-blue" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#4DA3FF"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#FB7185"/></marker></defs>
+<g id="layer-1-background"><rect width="2400" height="1500" fill="#0B1020"/></g>
+<g id="layer-2-grid"><rect width="2400" height="1500" fill="url(#grid)"/></g>
+<g id="layer-3-architecture-zones"><g id="zone-T">
+<rect x="48.0" y="136.0" width="2304.0" height="268.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="48.0" y="136.0" width="2304.0" height="40.0" rx="16" fill="#38D9E6" fill-opacity="0.1"/>
+<text x="66.0" y="163.0" font-size="18" font-weight="600" fill="#38D9E6" text-anchor="start">PYTHON DETECTION ENGINE — live path</text>
+<text x="448.5" y="163.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">runs for every terminated flow, in a Socket.IO background task</text>
+<text x="2334.0" y="163.0" font-size="12" font-weight="600" fill="#38D9E6" text-anchor="end">port 3000</text>
+</g>
+<g id="zone-B">
+<rect x="48.0" y="436.0" width="2304.0" height="280.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#4DA3FF" stroke-width="1.6"/>
+<rect x="48.0" y="436.0" width="2304.0" height="40.0" rx="16" fill="#4DA3FF" fill-opacity="0.1"/>
+<text x="66.0" y="463.0" font-size="18" font-weight="600" fill="#4DA3FF" text-anchor="start">BROWSER — live dashboard</text>
+<text x="331.0" y="463.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">client/src/components/ChartComponent.jsx</text>
+<text x="2334.0" y="463.0" font-size="12" font-weight="600" fill="#4DA3FF" text-anchor="end">route /capture</text>
+</g>
+<g id="zone-P">
+<rect x="48.0" y="750.0" width="860.0" height="600.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="48.0" y="750.0" width="860.0" height="40.0" rx="16" fill="#38D9E6" fill-opacity="0.1"/>
+<text x="66.0" y="777.0" font-size="18" font-weight="600" fill="#38D9E6" text-anchor="start">newresult EVENT PAYLOAD</text>
+<text x="325.2" y="777.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">namespace /test</text>
+<text x="890.0" y="777.0" font-size="12" font-weight="600" fill="#38D9E6" text-anchor="end">what the dashboard receives</text>
+</g>
+<g id="zone-D">
+<rect x="938.0" y="750.0" width="1414.0" height="600.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#A78BFA" stroke-width="1.6"/>
+<rect x="938.0" y="750.0" width="1414.0" height="40.0" rx="16" fill="#A78BFA" fill-opacity="0.1"/>
+<text x="956.0" y="777.0" font-size="18" font-weight="600" fill="#A78BFA" text-anchor="start">FLOW DRILL-DOWN — per selected flow</text>
+<text x="1328.3" y="777.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">Detail.jsx ↔ Python REST route</text>
+<text x="2334.0" y="777.0" font-size="12" font-weight="600" fill="#A78BFA" text-anchor="end">route /flow-detail/:flowId</text>
+</g></g>
+<g id="layer-4-component-shapes"><g id="node-k0">
+<rect x="70.0" y="198.0" width="250.0" height="150.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.8"/>
+<rect x="242.0" y="210.0" width="9.0" height="14.0" rx="2" fill="#38D9E6" fill-opacity="0.85"/>
+<rect x="257.0" y="210.0" width="9.0" height="14.0" rx="2" fill="#38D9E6" fill-opacity="0.85"/>
+<rect x="272.0" y="210.0" width="9.0" height="14.0" rx="2" fill="#38D9E6" fill-opacity="0.85"/>
+<rect x="287.0" y="210.0" width="9.0" height="14.0" rx="2" fill="#38D9E6" fill-opacity="0.85"/>
+<rect x="238" y="207" width="64" height="20" rx="4" fill="none" stroke="#38D9E6" stroke-width="1.2"/>
+</g>
+<g id="node-k1">
+<polygon points="408,198 626,198 642,273.0 626,348 408,348 392,273.0" fill="#18243A" stroke="#38D9E6" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g id="node-k2">
+<polygon points="730,198 948,198 964,273.0 948,348 730,348 714,273.0" fill="#18243A" stroke="#38D9E6" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g id="node-k3">
+<polygon points="1052,198 1270,198 1286,273.0 1270,348 1052,348 1036,273.0" fill="#18243A" stroke="#38D9E6" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g id="node-k4">
+<rect x="1363.0" y="193.0" width="250.0" height="150.0" rx="12" fill="#121B2F" fill-opacity="0.9" stroke="#A78BFA" stroke-width="1.2"/>
+<rect x="1358.0" y="198.0" width="250.0" height="150.0" rx="12" fill="#18243A" stroke="#A78BFA" stroke-width="2"/>
+<line x1="1575" y1="214" x2="1593" y2="220" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="1575" y1="226" x2="1593" y2="220" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="1593" y1="220" x2="1575" y2="226" stroke="#A78BFA" stroke-width="1.2"/>
+<circle cx="1575" cy="214" r="3.4" fill="#A78BFA"/>
+<circle cx="1575" cy="226" r="3.4" fill="#A78BFA"/>
+<circle cx="1593" cy="220" r="3.4" fill="#A78BFA"/>
+</g>
+<g id="node-k5">
+<polygon points="1696,198 1914,198 1930,273.0 1914,348 1696,348 1680,273.0" fill="#18243A" stroke="#FBBF24" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g id="node-k6">
+<rect x="2002.0" y="198.0" width="250.0" height="150.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="2002.0" y="206.0" width="4.0" height="134.0" rx="2" fill="#38D9E6"/>
+</g>
+<g id="node-c6">
+<rect x="2002.0" y="496.0" width="250.0" height="130.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.8"/>
+<path d="M2002,518 V506 Q2002,496 2012,496 H2242 Q2252,496 2252,506 V518 Z" fill="#4DA3FF" fill-opacity="0.18"/>
+<circle cx="2016" cy="507" r="3.2" fill="#4DA3FF" fill-opacity="0.9"/>
+<circle cx="2029" cy="507" r="3.2" fill="#4DA3FF" fill-opacity="0.65"/>
+<circle cx="2042" cy="507" r="3.2" fill="#4DA3FF" fill-opacity="0.4"/>
+</g>
+<g id="node-c5">
+<rect x="1680.0" y="496.0" width="250.0" height="130.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.8"/>
+<path d="M1680,518 V506 Q1680,496 1690,496 H1920 Q1930,496 1930,506 V518 Z" fill="#4DA3FF" fill-opacity="0.18"/>
+<circle cx="1694" cy="507" r="3.2" fill="#4DA3FF" fill-opacity="0.9"/>
+<circle cx="1707" cy="507" r="3.2" fill="#4DA3FF" fill-opacity="0.65"/>
+<circle cx="1720" cy="507" r="3.2" fill="#4DA3FF" fill-opacity="0.4"/>
+</g>
+<g id="node-c4">
+<rect x="1358.0" y="496.0" width="250.0" height="130.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.8"/>
+<path d="M1358,518 V506 Q1358,496 1368,496 H1598 Q1608,496 1608,506 V518 Z" fill="#4DA3FF" fill-opacity="0.18"/>
+<circle cx="1372" cy="507" r="3.2" fill="#4DA3FF" fill-opacity="0.9"/>
+<circle cx="1385" cy="507" r="3.2" fill="#4DA3FF" fill-opacity="0.65"/>
+<circle cx="1398" cy="507" r="3.2" fill="#4DA3FF" fill-opacity="0.4"/>
+</g>
+<g id="node-c3">
+<rect x="1036.0" y="496.0" width="250.0" height="130.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.8"/>
+<path d="M1036,518 V506 Q1036,496 1046,496 H1276 Q1286,496 1286,506 V518 Z" fill="#4DA3FF" fill-opacity="0.18"/>
+<circle cx="1050" cy="507" r="3.2" fill="#4DA3FF" fill-opacity="0.9"/>
+<circle cx="1063" cy="507" r="3.2" fill="#4DA3FF" fill-opacity="0.65"/>
+<circle cx="1076" cy="507" r="3.2" fill="#4DA3FF" fill-opacity="0.4"/>
+</g>
+<g id="node-c2">
+<rect x="714.0" y="496.0" width="250.0" height="130.0" rx="10" fill="#18243A" stroke="#FB7185" stroke-width="1.8"/>
+<path d="M714,518 V506 Q714,496 724,496 H954 Q964,496 964,506 V518 Z" fill="#FB7185" fill-opacity="0.18"/>
+<circle cx="728" cy="507" r="3.2" fill="#FB7185" fill-opacity="0.9"/>
+<circle cx="741" cy="507" r="3.2" fill="#FB7185" fill-opacity="0.65"/>
+<circle cx="754" cy="507" r="3.2" fill="#FB7185" fill-opacity="0.4"/>
+</g>
+<g id="node-pay">
+<rect x="70.0" y="806.0" width="816.0" height="290.0" rx="8" fill="#121B2F" stroke="#2A3A55" stroke-width="1.2"/>
+</g>
+<g id="node-ips">
+<rect x="70.0" y="1126.0" width="816.0" height="90.0" rx="8" fill="#121B2F" stroke="#2A3A55" stroke-width="1.2"/>
+</g>
+<g id="node-r1">
+<rect x="1036.0" y="806.0" width="250.0" height="130.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.8"/>
+<path d="M1036,828 V816 Q1036,806 1046,806 H1276 Q1286,806 1286,816 V828 Z" fill="#4DA3FF" fill-opacity="0.18"/>
+<circle cx="1050" cy="817" r="3.2" fill="#4DA3FF" fill-opacity="0.9"/>
+<circle cx="1063" cy="817" r="3.2" fill="#4DA3FF" fill-opacity="0.65"/>
+<circle cx="1076" cy="817" r="3.2" fill="#4DA3FF" fill-opacity="0.4"/>
+</g>
+<g id="node-r2">
+<rect x="1358.0" y="806.0" width="250.0" height="130.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="1358.0" y="814.0" width="4.0" height="114.0" rx="2" fill="#38D9E6"/>
+</g>
+<g id="node-r3">
+<rect x="1680.0" y="806.0" width="250.0" height="130.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="1680.0" y="814.0" width="4.0" height="114.0" rx="2" fill="#38D9E6"/>
+</g>
+<g id="node-o1">
+<rect x="1036.0" y="1048.0" width="250.0" height="140.0" rx="10" fill="#18243A" stroke="#A78BFA" stroke-width="1.8"/>
+<path d="M1036,1070 V1058 Q1036,1048 1046,1048 H1276 Q1286,1048 1286,1058 V1070 Z" fill="#A78BFA" fill-opacity="0.18"/>
+<circle cx="1050" cy="1059" r="3.2" fill="#A78BFA" fill-opacity="0.9"/>
+<circle cx="1063" cy="1059" r="3.2" fill="#A78BFA" fill-opacity="0.65"/>
+<circle cx="1076" cy="1059" r="3.2" fill="#A78BFA" fill-opacity="0.4"/>
+</g>
+<g id="node-o2">
+<rect x="1358.0" y="1048.0" width="250.0" height="140.0" rx="10" fill="#18243A" stroke="#A78BFA" stroke-width="1.8"/>
+<path d="M1358,1070 V1058 Q1358,1048 1368,1048 H1598 Q1608,1048 1608,1058 V1070 Z" fill="#A78BFA" fill-opacity="0.18"/>
+<circle cx="1372" cy="1059" r="3.2" fill="#A78BFA" fill-opacity="0.9"/>
+<circle cx="1385" cy="1059" r="3.2" fill="#A78BFA" fill-opacity="0.65"/>
+<circle cx="1398" cy="1059" r="3.2" fill="#A78BFA" fill-opacity="0.4"/>
+</g>
+<g id="node-o3">
+<rect x="1680.0" y="1048.0" width="250.0" height="140.0" rx="10" fill="#18243A" stroke="#FBBF24" stroke-width="1.8"/>
+<path d="M1680,1070 V1058 Q1680,1048 1690,1048 H1920 Q1930,1048 1930,1058 V1070 Z" fill="#FBBF24" fill-opacity="0.18"/>
+<circle cx="1694" cy="1059" r="3.2" fill="#FBBF24" fill-opacity="0.9"/>
+<circle cx="1707" cy="1059" r="3.2" fill="#FBBF24" fill-opacity="0.65"/>
+<circle cx="1720" cy="1059" r="3.2" fill="#FBBF24" fill-opacity="0.4"/>
+</g>
+<g id="node-o4">
+<rect x="2002.0" y="1048.0" width="250.0" height="140.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.8"/>
+<path d="M2002,1070 V1058 Q2002,1048 2012,1048 H2242 Q2252,1048 2252,1058 V1070 Z" fill="#4DA3FF" fill-opacity="0.18"/>
+<circle cx="2016" cy="1059" r="3.2" fill="#4DA3FF" fill-opacity="0.9"/>
+<circle cx="2029" cy="1059" r="3.2" fill="#4DA3FF" fill-opacity="0.65"/>
+<circle cx="2042" cy="1059" r="3.2" fill="#4DA3FF" fill-opacity="0.4"/>
+</g></g>
+<g id="layer-5-connectors"><path d="M320.0,273.0 L392.0,273.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M642.0,273.0 L714.0,273.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M964.0,273.0 L1036.0,273.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M1286.0,273.0 L1358.0,273.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-purple)"/>
+<path d="M1608.0,273.0 L1680.0,273.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M1930.0,273.0 L2002.0,273.0" fill="none" stroke="#FBBF24" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-orange)"/>
+<path d="M2127.0,348.0 L2127.0,496.0" fill="none" stroke="#38D9E6" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 6" marker-end="url(#ah-cyan)"/>
+<path d="M2002.0,561.0 L1930.0,561.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-blue)"/>
+<path d="M1680.0,561.0 L1608.0,561.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-blue)"/>
+<path d="M1805.0,626.0 L1805.0,692.0 L1111.0,692.0 L1111.0,626.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-blue)"/>
+<path d="M839.0,692.0 L839.0,626.0" fill="none" stroke="#FB7185" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-red)"/>
+<path d="M1111,692 H839" stroke="#FB7185" stroke-width="2.4" fill="none"/>
+<path d="M1236.0,626.0 L1236.0,806.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-blue)"/>
+<path d="M1286.0,871.0 L1358.0,871.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#ah-blue)"/>
+<path d="M1608.0,871.0 L1680.0,871.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#ah-blue)"/>
+<path d="M1805.0,936.0 L1805.0,1000.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-purple)"/>
+<path d="M1161,1000 H2127" stroke="#A78BFA" stroke-width="2.4" fill="none"/>
+<path d="M1161.0,1000.0 L1161.0,1048.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-purple)"/>
+<path d="M1483.0,1000.0 L1483.0,1048.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-purple)"/>
+<path d="M1805.0,1000.0 L1805.0,1048.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-purple)"/>
+<path d="M2127.0,1000.0 L2127.0,1048.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-purple)"/></g>
+<g id="layer-6-component-and-connector-labels"><text x="84.0" y="226.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="84.0" dy="0">Live network traffic</tspan></text>
+<text x="84.0" y="245.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">Scapy default interface</tspan></text>
+<circle cx="66" cy="194" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="66.0" y="198.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">1</text>
+<text x="422.0" y="226.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="422.0" dy="0">Capture and parsing</tspan></text>
+<text x="422.0" y="245.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="422.0" dy="0">sniff(prn=newPacket)</tspan><tspan x="422.0" dy="18">one PacketInfo per packet</tspan></text>
+<circle cx="388" cy="194" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="388.0" y="198.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">2</text>
+<text x="744.0" y="226.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="744.0" dy="0">Flow aggregation</tspan></text>
+<text x="744.0" y="245.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="744.0" dy="0">bidirectional 5-tuple flows</tspan><tspan x="744.0" dy="18">ended by FIN / RST or a 600 s</tspan><tspan x="744.0" dy="18">gap</tspan></text>
+<circle cx="710" cy="194" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="710.0" y="198.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">3</text>
+<text x="1066.0" y="226.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1066.0" dy="0">Feature extraction</tspan></text>
+<text x="1066.0" y="245.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1066.0" dy="0">39 features per terminated</tspan><tspan x="1066.0" dy="18">flow</tspan></text>
+<circle cx="1032" cy="194" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="1032.0" y="198.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">4</text>
+<text x="1372.0" y="226.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1372.0" dy="0">ML inference</tspan></text>
+<text x="1372.0" y="245.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1372.0" dy="0">Random Forest: class +</tspan><tspan x="1372.0" dy="18">probabilities</tspan><tspan x="1372.0" dy="18">raw 39-feature vector</tspan></text>
+<circle cx="1354" cy="194" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="1354.0" y="198.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">5</text>
+<text x="1710.0" y="226.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1710.0" dy="0">Risk assessment</tspan></text>
+<text x="1710.0" y="245.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1710.0" dy="0">sum of P(not Benign) → risk</tspan><tspan x="1710.0" dy="18">level and colour</tspan></text>
+<circle cx="1676" cy="194" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="1676.0" y="198.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">6</text>
+<text x="2016.0" y="226.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="2016.0" dy="0">Detection event</tspan></text>
+<text x="2016.0" y="245.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="2016.0" dy="0">socketio.emit('newresult')</tspan><tspan x="2016.0" dy="18">result record + per-source-IP</tspan><tspan x="2016.0" dy="18">counts</tspan></text>
+<circle cx="1998" cy="194" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="1998.0" y="198.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">7</text>
+<rect x="325.9" y="254.5" width="60.3" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="356.0" y="270.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="356.0" dy="0">raw</tspan><tspan x="356.0" dy="15.5">packets</tspan></text>
+<rect x="649.5" y="254.5" width="57.0" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="678.0" y="270.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="678.0" dy="0">packet</tspan><tspan x="678.0" dy="15.5">objects</tspan></text>
+<rect x="974.0" y="254.5" width="52.0" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1000.0" y="270.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1000.0" dy="0">flow</tspan><tspan x="1000.0" dy="15.5">record</tspan></text>
+<rect x="1283.1" y="254.5" width="77.8" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1322.0" y="270.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1322.0" dy="0">39-feature</tspan><tspan x="1322.0" dy="15.5">vector</tspan></text>
+<rect x="1613.4" y="254.5" width="61.2" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1644.0" y="270.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1644.0" dy="0">class,</tspan><tspan x="1644.0" dy="15.5">P(class)</tspan></text>
+<rect x="1945.8" y="254.5" width="40.4" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#FBBF24" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1966.0" y="270.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1966.0" dy="0">risk</tspan><tspan x="1966.0" dy="15.5">level</tspan></text>
+<text x="2016.0" y="544.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="2016.0" dy="0">Socket.IO client</tspan></text>
+<text x="2016.0" y="563.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="2016.0" dy="0">io.connect(localhost:3000/test)</tspan><tspan x="2016.0" dy="18">socket.on('newresult')</tspan></text>
+<circle cx="1998" cy="492" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="1998.0" y="496.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">8</text>
+<text x="1694.0" y="544.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1694.0" dy="0">React state</tspan></text>
+<text x="1694.0" y="563.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1694.0" dy="0">messagesReceived: last 20</tspan><tspan x="1694.0" dy="18">results</tspan><tspan x="1694.0" dy="18">chartData built from msg.ips</tspan></text>
+<circle cx="1676" cy="492" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="1676.0" y="496.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">9</text>
+<text x="1372.0" y="544.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1372.0" dy="0">Source-IP chart</tspan></text>
+<text x="1372.0" y="563.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1372.0" dy="0">Chart.js bar (react-chartjs-2)</tspan><tspan x="1372.0" dy="18">flows classified per source IP</tspan></text>
+<circle cx="1354" cy="492" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="1354.0" y="496.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">10</text>
+<text x="1050.0" y="544.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1050.0" dy="0">Captured packet table</tspan></text>
+<text x="1050.0" y="563.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1050.0" dy="0">Flow ID … Risk, 14 columns</tspan><tspan x="1050.0" dy="18">newest 20 flows + Detail link</tspan></text>
+<circle cx="1032" cy="492" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="1032.0" y="496.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">11</text>
+<text x="728.0" y="544.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="728.0" dy="0">Alert highlight</tspan></text>
+<text x="728.0" y="563.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="728.0" dy="0">blinking background when</tspan><tspan x="728.0" dy="18">class ≠ Benign</tspan><tspan x="728.0" dy="18">visual only — no blocking</tspan></text>
+<circle cx="710" cy="492" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="710.0" y="496.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">12</text>
+<rect x="2007.7" y="409.2" width="238.6" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="2127.0" y="424.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="2127.0" dy="0">'newresult'  ·  WebSocket / Socket.IO</tspan></text>
+<rect x="1925.7" y="542.5" width="80.6" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#4DA3FF" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1966.0" y="558.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1966.0" dy="0">msg.result,</tspan><tspan x="1966.0" dy="15.5">msg.ips</tspan></text>
+<rect x="1624.3" y="550.2" width="39.5" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#4DA3FF" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1644.0" y="565.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1644.0" dy="0">ips[]</tspan></text>
+<rect x="1220.3" y="681.2" width="59.5" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#4DA3FF" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1250.0" y="696.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1250.0" dy="0">result[ ]</tspan></text>
+<rect x="877.2" y="661.2" width="43.7" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#FB7185" stroke-opacity="0.55" stroke-width="1"/>
+<text x="899.0" y="676.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="899.0" dy="0">class</tspan></text>
+<text x="84.0" y="834.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="84.0" dy="0">result[0 … 12] — one array per terminated flow</tspan></text>
+<text x="84.0" y="853.0" font-size="13.5" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">[0] Flow ID — running counter</tspan><tspan x="84.0" dy="18.5">[1] Source IP — object { ip } [3] Destination IP — object { ip }</tspan><tspan x="84.0" dy="18.5">[2] Source port (string) [4] Destination port (string)</tspan><tspan x="84.0" dy="18.5">[5] Protocol — TCP or UDP</tspan><tspan x="84.0" dy="18.5">[6] Flow start time [7] Flow last seen</tspan><tspan x="84.0" dy="18.5">[8] Application name (process) [9] PID</tspan><tspan x="84.0" dy="18.5">[10] Classification — Random Forest class</tspan><tspan x="84.0" dy="18.5">[11] Probability — max class probability, 2 decimals</tspan><tspan x="84.0" dy="18.5">[12] Risk — { level, color }</tspan></text>
+<text x="84.0" y="1154.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="84.0" dy="0">ips[ ] — Source-IP statistics</tspan></text>
+<text x="84.0" y="1173.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">{ SourceIP, count } for every source IP seen since the process started; count = flows classified, not packets</tspan></text>
+<text x="1050.0" y="854.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1050.0" dy="0">Detail route</tspan></text>
+<text x="1050.0" y="873.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1050.0" dy="0">Link to /flow-detail/:flowId</tspan><tspan x="1050.0" dy="18">Detail.jsx reads flowId</tspan></text>
+<circle cx="1032" cy="802" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="1032.0" y="806.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">13</text>
+<text x="1372.0" y="834.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1372.0" dy="0">GET /api/flow-detail</tspan></text>
+<text x="1372.0" y="853.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1372.0" dy="0">fetch localhost:3000 …?flow_id=</tspan><tspan x="1372.0" dy="18">flow_df row → RF, LIME,</tspan><tspan x="1372.0" dy="18">autoencoder</tspan></text>
+<circle cx="1354" cy="802" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="1354.0" y="806.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">14</text>
+<text x="1694.0" y="834.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1694.0" dy="0">JSON response</tspan></text>
+<text x="1694.0" y="853.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1694.0" dy="0">flow · plot_data · exp</tspan><tspan x="1694.0" dy="18">risk · result</tspan></text>
+<circle cx="1676" cy="802" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="1676.0" y="806.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">15</text>
+<rect x="1258.6" y="724.2" width="78.7" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#4DA3FF" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1298.0" y="739.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1298.0" dy="0">Detail click</tspan></text>
+<rect x="1298.8" y="852.5" width="46.5" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#4DA3FF" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1322.0" y="868.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1322.0" dy="0">HTTP</tspan><tspan x="1322.0" dy="15.5">GET</tspan></text>
+<rect x="1620.4" y="860.2" width="47.2" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#4DA3FF" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1644.0" y="875.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1644.0" dy="0">JSON</tspan></text>
+<text x="1050.0" y="1096.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1050.0" dy="0">Class Probabilities</tspan></text>
+<text x="1050.0" y="1115.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1050.0" dy="0">Plotly horizontal bar</tspan><tspan x="1050.0" dy="18">exp.class_names +</tspan><tspan x="1050.0" dy="18">exp.predict_proba</tspan></text>
+<circle cx="1032" cy="1044" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="1032.0" y="1048.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">16</text>
+<text x="1372.0" y="1096.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1372.0" dy="0">Reconstruction-error</tspan><tspan x="1372.0" dy="20">ranking</tspan></text>
+<text x="1372.0" y="1135.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1372.0" dy="0">Plotly bar, top-5 features</tspan><tspan x="1372.0" dy="18">plot_data (autoencoder)</tspan></text>
+<circle cx="1354" cy="1044" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="1354.0" y="1048.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">17</text>
+<text x="1694.0" y="1096.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1694.0" dy="0">Risk Assessment label</tspan></text>
+<text x="1694.0" y="1115.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1694.0" dy="0">risk.level in risk.color</tspan></text>
+<circle cx="1676" cy="1044" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="1676.0" y="1048.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">18</text>
+<text x="2016.0" y="1096.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="2016.0" dy="0">Features used for</tspan><tspan x="2016.0" dy="20">analysis</tspan></text>
+<text x="2016.0" y="1135.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="2016.0" dy="0">table of the stored flow row</tspan><tspan x="2016.0" dy="18">features and metadata</tspan></text>
+<circle cx="1998" cy="1044" r="12" fill="#0B1020" stroke="#F1F5F9" stroke-width="1.4"/>
+<text x="1998.0" y="1048.6" font-size="12.5" font-weight="700" fill="#F1F5F9" text-anchor="middle">19</text>
+<rect x="1153.8" y="989.2" width="52.4" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1180.0" y="1004.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1180.0" dy="0">render</tspan></text></g>
+<g id="layer-7-annotations"><text x="48.0" y="62.0" font-size="34" font-weight="700" fill="#F1F5F9" text-anchor="start">Real-Time Detection and Dashboard Flow</text>
+<text x="48.0" y="94.0" font-size="16" font-weight="400" fill="#A8B3C7" text-anchor="start">From a captured packet to a row in the live table — and from that row to the per-flow drill-down; event names and payload fields are taken from main.py and the React components</text>
+<line x1="48" y1="114" x2="2352" y2="114" stroke="#2A3A55" stroke-width="1"/>
+<g id="note-Not-in-the-l">
+<rect x="70.0" y="1244.0" width="816.0" height="82.0" rx="10" fill="#FBBF24" fill-opacity="0.07"/>
+<rect x="70.0" y="1244.0" width="816.0" height="82.0" rx="10" fill="none" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="84.0" y="1270.0" font-size="14" font-weight="700" fill="#FBBF24" text-anchor="start">Not in the live event</text>
+<text x="84.0" y="1290.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">No autoencoder score, no LIME contribution and no anomaly flag is sent with newresult; those appear only in the</tspan><tspan x="84.0" dy="18">flow-detail response.</tspan></text>
+</g>
+<g id="note-Dashboard-sc">
+<rect x="1036.0" y="1224.0" width="1180.0" height="82.0" rx="10" fill="#4DA3FF" fill-opacity="0.07"/>
+<rect x="1036.0" y="1224.0" width="1180.0" height="82.0" rx="10" fill="none" stroke="#4DA3FF" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1050.0" y="1250.0" font-size="14" font-weight="700" fill="#4DA3FF" text-anchor="start">Dashboard scope</text>
+<text x="1050.0" y="1270.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1050.0" dy="0">Shown: classification, probability, risk, per-source-IP counts, flow details, class-probability chart, top-5 autoencoder error. The LIME feature contributions are computed but not</tspan><tspan x="1050.0" dy="18">displayed; the Model page is a placeholder.</tspan></text>
+</g></g>
+<g id="layer-8-legend"><g id="legend">
+<rect x="1942.0" y="1224.0" width="410.0" height="156.0" rx="10" fill="#121B2F" fill-opacity="0.95" stroke="#2A3A55" stroke-width="1.2"/>
+<text x="1958.0" y="1251.0" font-size="14" font-weight="700" fill="#F1F5F9" text-anchor="start">Legend</text>
+<line x1="1958.0" y1="1274" x2="2008.0" y2="1274" stroke="#38D9E6" stroke-width="2.4"/>
+<path d="M2002.0,1269 L2010.0,1274 L2002.0,1279 Z" fill="#38D9E6"/>
+<text x="2022.0" y="1278.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Data flow</text>
+<line x1="1958.0" y1="1300" x2="2008.0" y2="1300" stroke="#38D9E6" stroke-width="3.6" stroke-dasharray="1 6" stroke-linecap="round"/>
+<path d="M2002.0,1295 L2010.0,1300 L2002.0,1305 Z" fill="#38D9E6"/>
+<text x="2022.0" y="1304.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Socket.IO event</text>
+<line x1="1958.0" y1="1326" x2="2008.0" y2="1326" stroke="#4DA3FF" stroke-width="2.4" stroke-dasharray="12 5"/>
+<path d="M2002.0,1321 L2010.0,1326 L2002.0,1331 Z" fill="#4DA3FF"/>
+<text x="2022.0" y="1330.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">HTTP / REST</text>
+<rect x="1958.0" y="1343" width="50" height="16" rx="4" fill="#FB7185" fill-opacity=".22" stroke="#FB7185" stroke-width="1.4"/>
+<text x="2022.0" y="1356.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Red = alert highlight (UI only)</text>
+</g></g>
+<g id="layer-9-footer-metadata"><text x="48.0" y="1474.0" font-size="12" font-weight="400" fill="#A8B3C7" text-anchor="start" opacity="0.85">IDS Architecture Documentation  ·  source: anupamkr1708/Intrusion-Detection-System @ 2a83b56 (2026-06-02)  ·  derived from a source-code audit of the repository</text>
+<text x="2352.0" y="1474.0" font-size="12" font-weight="400" fill="#A8B3C7" text-anchor="end" opacity="0.85">Diagram 6 of 7  ·  ids-realtime-detection-dashboard</text></g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0MzFjMTA3MC1mZDM5LTQzNGQtYTIxZi02MzYxMjlhNjk2MmQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaCF1PjeZqV1gw4O/WgDofsEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkOGE4NDJlMS1lNDM0LTQ0NDQtYWFkMC0zYzNjNGI5ZGVlMWVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoP5HApi++jD7ru7XldvjOcwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggQJLSR08sa7zKVd/IenkP4YITWtVNK1B0xg8013JrbO6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPRX7x0By0RT0Pz41gCPe5oAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMVw57Ef+DylHDZTfGpguw9T7AWXCLccoNIN3hV970ZVZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GY3/Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQzMWMxMDcwLWZkMzktNDM0ZC1hMjFmLTYzNjEyOWE2OTYyZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjcxMWU4ZGY3LTE0ZjYtNGM2OC1hMGFiLWRhY2IzZmYxNzM4ZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBAktJHTyxrvMpV38h6eQ/hghNa1U0rUHTGDzTXcmts7qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggpBRvY1AV8MMpzcovsAkycEMh3DkS+uGt/0cftqTDENmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggpcHNooYBVG8MoDL91jstvqbaNkjKHA87n+MF41E0Ljd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQK1sIVVEaHgP+4RNb9rxeB9ntonjf8lUGjKY/MSiZf/Qwo5zvwXXBeM+s8zey07uwxRUn910ILfqsbnuR2yawNg=</c2pa:manifest></metadata></svg>

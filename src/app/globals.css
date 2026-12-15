@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #070a12;
+  --panel: rgba(12, 17, 31, 0.72);
+  --line: rgba(166, 184, 255, 0.14);
+  --line-strong: rgba(166, 184, 255, 0.32);
+  --bone: #e9ecf4;
+  --muted: #a3acc2;
+  --dim: #7b84a0;
+  --iris: #9aaaff;
+  --ember: #ffb067;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--ink);
+    color: var(--bone);
+    font-family: 'IBM Plex Sans Variable', system-ui, sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: 'Newsreader Variable', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+  ::selection {
+    background: var(--ember);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--iris);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-6 md:px-10;
+  }
+  /* Surfaces that sit over the 3D field: translucent + blurred so text stays legible while the graph stays visible. */
+  .surface {
+    background: var(--panel);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .link {
+    @apply underline decoration-line-strong underline-offset-4 transition-colors hover:text-bone hover:decoration-iris;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+video::cue {
+  background: rgba(7, 10, 18, 0.82);
+  color: #e9ecf4;
+  font-family: 'IBM Plex Sans Variable', system-ui, sans-serif;
+  font-size: 1.05rem;
+}
+
+/* Pulse ring on the query point in the animated AetherCV view. */
+@keyframes qf-ping {
+  from {
+    transform: scale(0.45);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.qf-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: qf-ping 1.8s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .qf-ping {
+    animation: none !important;
+    opacity: 0;
+  }
+}

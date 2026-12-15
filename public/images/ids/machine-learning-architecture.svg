@@ -1,0 +1,351 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1610" width="2400" height="1610" font-family="Inter, 'IBM Plex Sans', Manrope, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+<title id="t">Machine Learning Architecture</title><desc id="d">Offline artifact provenance, runtime Random Forest classification, autoencoder reconstruction analysis and LIME explanation — no ensemble fusion</desc>
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40,0 H0 V40" fill="none" stroke="#A8B3C7" stroke-opacity="0.07" stroke-width="1"/></pattern><marker id="ah-purple" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#A78BFA"/></marker><marker id="ah-cyan" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#38D9E6"/></marker><marker id="ah-orange" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#FBBF24"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#4ADE80"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#FB7185"/></marker><marker id="ah-gray" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#8AA0C0"/></marker></defs>
+<g id="layer-1-background"><rect width="2400" height="1610" fill="#0B1020"/></g>
+<g id="layer-2-grid"><rect width="2400" height="1610" fill="url(#grid)"/></g>
+<g id="layer-3-architecture-zones"><g id="zone-off">
+<rect x="48.0" y="136.0" width="2304.0" height="342.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#A78BFA" stroke-width="1.6" stroke-dasharray="9 6"/>
+<rect x="48.0" y="136.0" width="2304.0" height="40.0" rx="16" fill="#A78BFA" fill-opacity="0.1"/>
+<text x="66.0" y="163.0" font-size="18" font-weight="600" fill="#A78BFA" text-anchor="start">OFFLINE MODEL PREPARATION AND SAVED ARTIFACTS</text>
+<text x="579.2" y="163.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">performed before deployment — never during packet processing</text>
+<text x="2334.0" y="163.0" font-size="12" font-weight="600" fill="#A78BFA" text-anchor="end">training scripts and dataset are not part of the repository</text>
+</g>
+<g id="zone-A">
+<rect x="48.0" y="504.0" width="572.0" height="836.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#A78BFA" stroke-width="1.6"/>
+<rect x="48.0" y="504.0" width="572.0" height="40.0" rx="16" fill="#A78BFA" fill-opacity="0.1"/>
+<text x="66.0" y="531.0" font-size="18" font-weight="600" fill="#A78BFA" text-anchor="start">A · RANDOM FOREST</text>
+<text x="269.7" y="531.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">every terminated flow</text>
+</g>
+<g id="zone-B">
+<rect x="650.0" y="504.0" width="1000.0" height="836.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#A78BFA" stroke-width="1.6"/>
+<rect x="650.0" y="504.0" width="1000.0" height="40.0" rx="16" fill="#A78BFA" fill-opacity="0.1"/>
+<text x="668.0" y="531.0" font-size="18" font-weight="600" fill="#A78BFA" text-anchor="start">B · AUTOENCODER</text>
+<text x="851.3" y="531.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">per flow-detail request</text>
+</g>
+<g id="zone-C">
+<rect x="1680.0" y="504.0" width="672.0" height="836.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#A78BFA" stroke-width="1.6"/>
+<rect x="1680.0" y="504.0" width="672.0" height="40.0" rx="16" fill="#A78BFA" fill-opacity="0.1"/>
+<text x="1698.0" y="531.0" font-size="18" font-weight="600" fill="#A78BFA" text-anchor="start">C · LIME EXPLANATION</text>
+<text x="1920.7" y="531.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">per flow-detail request</text>
+</g></g>
+<g id="layer-4-component-shapes"><g id="node-ds">
+<path d="M70,195 V287 A95.0,11 0 0 0 260,287 V195" fill="#18243A" stroke="#A78BFA" stroke-width="1.8"/>
+<ellipse cx="165.0" cy="195" rx="95.0" ry="11" fill="#121B2F" stroke="#A78BFA" stroke-width="1.8"/>
+</g>
+<g id="node-prep">
+<polygon points="316,184 534,184 550,234.0 534,284 316,284 300,234.0" fill="#18243A" stroke="#A78BFA" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g id="node-scalerpkl">
+<path d="M608,184 H942 L960,202 V276 Q960,284 952,284 H608 Q600,284 600,276 V192 Q600,184 608,184 Z" fill="#18243A" stroke="#8AA0C0" stroke-width="1.6"/>
+<path d="M942,184 V202 H960" fill="none" stroke="#8AA0C0" stroke-width="1.4"/>
+</g>
+<g id="node-rft">
+<rect x="75.0" y="331.0" width="230.0" height="96.0" rx="12" fill="#121B2F" fill-opacity="0.9" stroke="#A78BFA" stroke-width="1.2"/>
+<rect x="70.0" y="336.0" width="230.0" height="96.0" rx="12" fill="#18243A" stroke="#A78BFA" stroke-width="2"/>
+<line x1="267" y1="352" x2="285" y2="358" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="267" y1="364" x2="285" y2="358" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="285" y1="358" x2="267" y2="364" stroke="#A78BFA" stroke-width="1.2"/>
+<circle cx="267" cy="352" r="3.4" fill="#A78BFA"/>
+<circle cx="267" cy="364" r="3.4" fill="#A78BFA"/>
+<circle cx="285" cy="358" r="3.4" fill="#A78BFA"/>
+</g>
+<g id="node-rfd">
+<path d="M348,336 H572 L590,354 V424 Q590,432 582,432 H348 Q340,432 340,424 V344 Q340,336 348,336 Z" fill="#18243A" stroke="#A78BFA" stroke-width="1.6"/>
+<path d="M572,336 V354 H590" fill="none" stroke="#A78BFA" stroke-width="1.4"/>
+</g>
+<g id="node-aet">
+<rect x="675.0" y="331.0" width="230.0" height="96.0" rx="12" fill="#121B2F" fill-opacity="0.9" stroke="#A78BFA" stroke-width="1.2"/>
+<rect x="670.0" y="336.0" width="230.0" height="96.0" rx="12" fill="#18243A" stroke="#A78BFA" stroke-width="2"/>
+<line x1="867" y1="352" x2="885" y2="358" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="867" y1="364" x2="885" y2="358" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="885" y1="358" x2="867" y2="364" stroke="#A78BFA" stroke-width="1.2"/>
+<circle cx="867" cy="352" r="3.4" fill="#A78BFA"/>
+<circle cx="867" cy="364" r="3.4" fill="#A78BFA"/>
+<circle cx="885" cy="358" r="3.4" fill="#A78BFA"/>
+</g>
+<g id="node-pld">
+<path d="M938,336 H1232 L1250,354 V424 Q1250,432 1242,432 H938 Q930,432 930,424 V344 Q930,336 938,336 Z" fill="#18243A" stroke="#A78BFA" stroke-width="1.6"/>
+<path d="M1232,336 V354 H1250" fill="none" stroke="#A78BFA" stroke-width="1.4"/>
+</g>
+<g id="node-aed">
+<path d="M1298,336 H1602 L1620,354 V424 Q1620,432 1612,432 H1298 Q1290,432 1290,424 V344 Q1290,336 1298,336 Z" fill="#18243A" stroke="#A78BFA" stroke-width="1.6"/>
+<path d="M1602,336 V354 H1620" fill="none" stroke="#A78BFA" stroke-width="1.4"/>
+</g>
+<g id="node-lmt">
+<rect x="1705.0" y="331.0" width="230.0" height="96.0" rx="12" fill="#121B2F" fill-opacity="0.9" stroke="#A78BFA" stroke-width="1.2"/>
+<rect x="1700.0" y="336.0" width="230.0" height="96.0" rx="12" fill="#18243A" stroke="#A78BFA" stroke-width="2"/>
+<line x1="1897" y1="352" x2="1915" y2="358" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="1897" y1="364" x2="1915" y2="358" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="1915" y1="358" x2="1897" y2="364" stroke="#A78BFA" stroke-width="1.2"/>
+<circle cx="1897" cy="352" r="3.4" fill="#A78BFA"/>
+<circle cx="1897" cy="364" r="3.4" fill="#A78BFA"/>
+<circle cx="1915" cy="358" r="3.4" fill="#A78BFA"/>
+</g>
+<g id="node-exd">
+<path d="M1978,336 H2282 L2300,354 V424 Q2300,432 2292,432 H1978 Q1970,432 1970,424 V344 Q1970,336 1978,336 Z" fill="#18243A" stroke="#A78BFA" stroke-width="1.6"/>
+<path d="M2282,336 V354 H2300" fill="none" stroke="#A78BFA" stroke-width="1.4"/>
+</g>
+<g id="node-va">
+<polygon points="86,566 284,566 300,631.0 284,696 86,696 70,631.0" fill="#18243A" stroke="#38D9E6" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g id="node-rf">
+<rect x="345.0" y="561.0" width="250.0" height="130.0" rx="12" fill="#121B2F" fill-opacity="0.9" stroke="#A78BFA" stroke-width="1.2"/>
+<rect x="340.0" y="566.0" width="250.0" height="130.0" rx="12" fill="#18243A" stroke="#A78BFA" stroke-width="2"/>
+<line x1="557" y1="582" x2="575" y2="588" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="557" y1="594" x2="575" y2="588" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="575" y1="588" x2="557" y2="594" stroke="#A78BFA" stroke-width="1.2"/>
+<circle cx="557" cy="582" r="3.4" fill="#A78BFA"/>
+<circle cx="557" cy="594" r="3.4" fill="#A78BFA"/>
+<circle cx="575" cy="588" r="3.4" fill="#A78BFA"/>
+</g>
+<g id="node-cls">
+<rect x="70.0" y="750.0" width="520.0" height="120.0" rx="10" fill="#18243A" stroke="#A78BFA" stroke-width="1.6"/>
+<rect x="70.0" y="758.0" width="4.0" height="104.0" rx="2" fill="#A78BFA"/>
+</g>
+<g id="node-rk">
+<polygon points="86,900 574,900 590,971.0 574,1042 86,1042 70,971.0" fill="#18243A" stroke="#FBBF24" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g id="node-dec">
+<polygon points="330.0,1090 455,1167.5 330.0,1245.0 205,1167.5" fill="#18243A" stroke="#FBBF24" stroke-width="1.8"/>
+</g>
+<g id="node-ob">
+<rect x="70.0" y="1272.0" width="240.0" height="70.0" rx="10" fill="#18243A" stroke="#4ADE80" stroke-width="1.6"/>
+<rect x="70.0" y="1280.0" width="4.0" height="54.0" rx="2" fill="#4ADE80"/>
+</g>
+<g id="node-os">
+<rect x="350.0" y="1272.0" width="240.0" height="88.0" rx="10" fill="#18243A" stroke="#FB7185" stroke-width="1.6"/>
+<rect x="350.0" y="1280.0" width="4.0" height="72.0" rx="2" fill="#FB7185"/>
+</g>
+<g id="node-vb">
+<polygon points="686,566 884,566 900,631.0 884,696 686,696 670,631.0" fill="#18243A" stroke="#38D9E6" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g id="node-nm">
+<polygon points="946,566 1234,566 1250,631.0 1234,696 946,696 930,631.0" fill="#18243A" stroke="#A78BFA" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g id="node-ae">
+<rect x="1295.0" y="561.0" width="330.0" height="318.0" rx="12" fill="#121B2F" fill-opacity="0.9" stroke="#A78BFA" stroke-width="1.2"/>
+<rect x="1290.0" y="566.0" width="330.0" height="318.0" rx="12" fill="#18243A" stroke="#A78BFA" stroke-width="2"/>
+<line x1="1587" y1="582" x2="1605" y2="588" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="1587" y1="594" x2="1605" y2="588" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="1605" y1="588" x2="1587" y2="594" stroke="#A78BFA" stroke-width="1.2"/>
+<circle cx="1587" cy="582" r="3.4" fill="#A78BFA"/>
+<circle cx="1587" cy="594" r="3.4" fill="#A78BFA"/>
+<circle cx="1605" cy="588" r="3.4" fill="#A78BFA"/>
+</g>
+<rect x="1321" y="680.0" width="28" height="108.0" rx="5" fill="#A78BFA" fill-opacity="0.45" stroke="#A78BFA" stroke-width="1.2"/>
+<text x="1335.0" y="808.0" font-size="13" font-weight="700" fill="#F1F5F9" text-anchor="middle">39</text>
+<line x1="1349" y1="734" x2="1369" y2="734" stroke="#A78BFA" stroke-width="1.2" stroke-opacity=".8"/>
+<rect x="1369" y="711.8" width="28" height="44.3" rx="5" fill="#A78BFA" fill-opacity="0.45" stroke="#A78BFA" stroke-width="1.2"/>
+<text x="1383.0" y="808.0" font-size="13" font-weight="700" fill="#F1F5F9" text-anchor="middle">16</text>
+<line x1="1397" y1="734" x2="1417" y2="734" stroke="#A78BFA" stroke-width="1.2" stroke-opacity=".8"/>
+<rect x="1417" y="722.9" width="28" height="22.2" rx="5" fill="#A78BFA" fill-opacity="0.9" stroke="#A78BFA" stroke-width="1.2"/>
+<text x="1431.0" y="808.0" font-size="13" font-weight="700" fill="#F1F5F9" text-anchor="middle">8</text>
+<line x1="1445" y1="734" x2="1465" y2="734" stroke="#A78BFA" stroke-width="1.2" stroke-opacity=".8"/>
+<rect x="1465" y="722.9" width="28" height="22.2" rx="5" fill="#A78BFA" fill-opacity="0.9" stroke="#A78BFA" stroke-width="1.2"/>
+<text x="1479.0" y="808.0" font-size="13" font-weight="700" fill="#F1F5F9" text-anchor="middle">8</text>
+<line x1="1493" y1="734" x2="1513" y2="734" stroke="#A78BFA" stroke-width="1.2" stroke-opacity=".8"/>
+<rect x="1513" y="711.8" width="28" height="44.3" rx="5" fill="#A78BFA" fill-opacity="0.45" stroke="#A78BFA" stroke-width="1.2"/>
+<text x="1527.0" y="808.0" font-size="13" font-weight="700" fill="#F1F5F9" text-anchor="middle">16</text>
+<line x1="1541" y1="734" x2="1561" y2="734" stroke="#A78BFA" stroke-width="1.2" stroke-opacity=".8"/>
+<rect x="1561" y="680.0" width="28" height="108.0" rx="5" fill="#A78BFA" fill-opacity="0.45" stroke="#A78BFA" stroke-width="1.2"/>
+<text x="1575.0" y="808.0" font-size="13" font-weight="700" fill="#F1F5F9" text-anchor="middle">39</text>
+<text x="1393.0" y="832.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="middle">encoder</text>
+<text x="1489.0" y="832.0" font-size="12.5" font-weight="600" fill="#A78BFA" text-anchor="middle">latent (8)</text>
+<text x="1585.0" y="832.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="middle">decoder</text>
+<g id="node-rc">
+<rect x="1290.0" y="920.0" width="330.0" height="100.0" rx="10" fill="#18243A" stroke="#A78BFA" stroke-width="1.6"/>
+<rect x="1290.0" y="928.0" width="4.0" height="84.0" rx="2" fill="#A78BFA"/>
+</g>
+<g id="node-t5">
+<rect x="1290.0" y="1060.0" width="330.0" height="100.0" rx="10" fill="#18243A" stroke="#A78BFA" stroke-width="1.6"/>
+<rect x="1290.0" y="1068.0" width="4.0" height="84.0" rx="2" fill="#A78BFA"/>
+</g>
+<g id="node-pl">
+<rect x="1290.0" y="1200.0" width="330.0" height="100.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.8"/>
+<path d="M1290,1222 V1210 Q1290,1200 1300,1200 H1610 Q1620,1200 1620,1210 V1222 Z" fill="#4DA3FF" fill-opacity="0.18"/>
+<circle cx="1304" cy="1211" r="3.2" fill="#4DA3FF" fill-opacity="0.9"/>
+<circle cx="1317" cy="1211" r="3.2" fill="#4DA3FF" fill-opacity="0.65"/>
+<circle cx="1330" cy="1211" r="3.2" fill="#4DA3FF" fill-opacity="0.4"/>
+</g>
+<g id="node-vc">
+<polygon points="1716,566 1914,566 1930,631.0 1914,696 1716,696 1700,631.0" fill="#18243A" stroke="#38D9E6" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g id="node-lm">
+<rect x="1975.0" y="561.0" width="330.0" height="160.0" rx="12" fill="#121B2F" fill-opacity="0.9" stroke="#A78BFA" stroke-width="1.2"/>
+<rect x="1970.0" y="566.0" width="330.0" height="160.0" rx="12" fill="#18243A" stroke="#A78BFA" stroke-width="2"/>
+<line x1="2267" y1="582" x2="2285" y2="588" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="2267" y1="594" x2="2285" y2="588" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="2285" y1="588" x2="2267" y2="594" stroke="#A78BFA" stroke-width="1.2"/>
+<circle cx="2267" cy="582" r="3.4" fill="#A78BFA"/>
+<circle cx="2267" cy="594" r="3.4" fill="#A78BFA"/>
+<circle cx="2285" cy="588" r="3.4" fill="#A78BFA"/>
+</g>
+<g id="node-ex">
+<rect x="1700.0" y="790.0" width="600.0" height="96.0" rx="10" fill="#18243A" stroke="#A78BFA" stroke-width="1.6"/>
+<rect x="1700.0" y="798.0" width="4.0" height="80.0" rx="2" fill="#A78BFA"/>
+</g>
+<g id="node-rtn">
+<rect x="1700.0" y="950.0" width="290.0" height="110.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.6"/>
+<rect x="1700.0" y="958.0" width="4.0" height="94.0" rx="2" fill="#4DA3FF"/>
+</g>
+<g id="node-nr">
+<rect x="2010.0" y="950.0" width="290.0" height="110.0" rx="8" fill="#121B2F" stroke="#2A3A55" stroke-width="1.2" stroke-dasharray="7 5"/>
+</g></g>
+<g id="layer-5-connectors"><path d="M260.0,241.0 L300.0,234.0" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#ah-purple)"/>
+<path d="M425.0,284.0 L425.0,306.0" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#ah-purple)"/>
+<path d="M185.0,306 H1815.0" stroke="#A78BFA" stroke-width="2.2" stroke-dasharray="8 5" fill="none"/>
+<path d="M185.0,306.0 L185.0,336.0" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#ah-purple)"/>
+<path d="M785.0,306.0 L785.0,336.0" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#ah-purple)"/>
+<path d="M1815.0,306.0 L1815.0,336.0" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#ah-purple)"/>
+<path d="M300.0,384.0 L340.0,384.0" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#ah-purple)"/>
+<path d="M900.0,384.0 L930.0,384.0" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#ah-purple)"/>
+<path d="M785.0,432.0 L785.0,462.0 L1339.5,462.0 L1339.5,432.0" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#ah-purple)"/>
+<path d="M1930.0,384.0 L1970.0,384.0" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#ah-purple)"/>
+<path d="M465.0,432.0 L465.0,566.0" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="2 4" marker-end="url(#ah-purple)"/>
+<path d="M300.0,631.0 L340.0,631.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M465.0,696.0 L465.0,750.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-purple)"/>
+<path d="M330.0,870.0 L330.0,900.0" fill="none" stroke="#FBBF24" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-orange)"/>
+<path d="M330.0,1042.0 L330.0,1090.0" fill="none" stroke="#FBBF24" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-orange)"/>
+<path d="M205.0,1167.5 L190.0,1167.5 L190.0,1272.0" fill="none" stroke="#4ADE80" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-green)"/>
+<path d="M455.0,1167.5 L470.0,1167.5 L470.0,1272.0" fill="none" stroke="#FB7185" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-red)"/>
+<path d="M1090.0,432.0 L1090.0,566.0" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="2 4" marker-end="url(#ah-purple)"/>
+<path d="M900.0,631.0 L930.0,631.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M1521.0,432.0 L1521.0,566.0" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="2 4" marker-end="url(#ah-purple)"/>
+<path d="M1250.0,631.0 L1290.0,725.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-purple)"/>
+<path d="M1455.0,884.0 L1455.0,920.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-purple)"/>
+<path d="M1455.0,1020.0 L1455.0,1060.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-purple)"/>
+<path d="M1455.0,1160.0 L1455.0,1200.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-purple)"/>
+<path d="M2135.0,432.0 L2135.0,566.0" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="2 4" marker-end="url(#ah-purple)"/>
+<path d="M1930.0,631.0 L1970.0,646.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M2135.0,726.0 L2135.0,790.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-purple)"/>
+<path d="M1850.0,886.0 L1850.0,950.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-purple)"/>
+<path d="M2150.0,886.0 L2150.0,950.0" fill="none" stroke="#8AA0C0" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="3 4" marker-end="url(#ah-gray)"/></g>
+<g id="layer-6-component-and-connector-labels"><text x="84.0" y="227.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="84.0" dy="0">CICIDS2018 dataset</tspan></text>
+<text x="84.0" y="246.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">stated in README as the</tspan><tspan x="84.0" dy="18">training source</tspan></text>
+<text x="330.0" y="212.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="330.0" dy="0">Dataset and feature</tspan><tspan x="330.0" dy="20">preparation</tspan></text>
+<text x="330.0" y="251.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="330.0" dy="0">39 flow features</tspan></text>
+<text x="614.0" y="212.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="614.0" dy="0">scaler.pkl</tspan></text>
+<text x="614.0" y="231.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="614.0" dy="0">MinMaxScaler over 39 CIC-style feature names</tspan><tspan x="614.0" dy="18">present in the repo; main.py never loads it</tspan></text>
+<text x="84.0" y="364.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="84.0" dy="0">Random Forest</tspan><tspan x="84.0" dy="20">training</tspan></text>
+<text x="84.0" y="403.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">8-class classifier</tspan></text>
+<text x="354.0" y="364.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="354.0" dy="0">model.pkl</tspan></text>
+<text x="354.0" y="383.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="354.0" dy="0">RandomForestClassifier</tspan><tspan x="354.0" dy="18">loaded with joblib</tspan></text>
+<text x="684.0" y="364.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="684.0" dy="0">Autoencoder training</tspan></text>
+<text x="684.0" y="383.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="684.0" dy="0">Keras · MSE · Adam</tspan></text>
+<text x="944.0" y="364.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="944.0" dy="0">preprocess_pipeline_AE_39ft.save</tspan></text>
+<text x="944.0" y="383.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="944.0" dy="0">sklearn Pipeline: L2 Normalizer</tspan></text>
+<text x="1304.0" y="364.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1304.0" dy="0">autoencoder_39ft.hdf5</tspan></text>
+<text x="1304.0" y="383.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1304.0" dy="0">Keras 2.9.0 Sequential, 6 Dense layers</tspan></text>
+<text x="1714.0" y="364.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1714.0" dy="0">LIME explainer</tspan><tspan x="1714.0" dy="20">construction</tspan></text>
+<text x="1714.0" y="403.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1714.0" dy="0">LimeTabularExplainer</tspan></text>
+<text x="1984.0" y="364.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1984.0" dy="0">explainer</tspan></text>
+<text x="1984.0" y="383.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1984.0" dy="0">dill-serialised LIME object</tspan><tspan x="1984.0" dy="18">39 feature names, 8 class names</tspan></text>
+<rect x="555.5" y="295.2" width="169.0" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1"/>
+<text x="640.0" y="310.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="640.0" dy="0">training data and features</tspan></text>
+<rect x="1005.7" y="451.2" width="108.6" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1060.0" y="466.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1060.0" dy="0">trained network</tspan></text>
+<text x="100.0" y="594.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="100.0" dy="0">39-feature vector</tspan></text>
+<text x="100.0" y="613.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="100.0" dy="0">from FlowFeature.py via</tspan><tspan x="100.0" dy="18">classify()</tspan><tspan x="100.0" dy="18">raw floats, no scaling</tspan></text>
+<text x="354.0" y="594.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="354.0" dy="0">Random Forest</tspan></text>
+<text x="354.0" y="613.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="354.0" dy="0">classifier.predict(x)</tspan><tspan x="354.0" dy="18">classifier.predict_proba(x)</tspan><tspan x="354.0" dy="18">ensemble of decision trees</tspan></text>
+<rect x="427.3" y="499.2" width="75.4" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1"/>
+<text x="465.0" y="514.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="465.0" dy="0">joblib.load</tspan></text>
+<text x="84.0" y="778.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="84.0" dy="0">Predicted class and probability distribution</tspan></text>
+<text x="84.0" y="797.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">class order (from the explainer artifact): 0 Benign · 1 Botnet · 2 DDoS · 3 DoS ·</tspan><tspan x="84.0" dy="18">4 FTP-Patator · 5 Probe · 6 SSH-Patator · 7 Web Attack</tspan><tspan x="84.0" dy="18">reported probability = max P, rounded to 2 decimals</tspan></text>
+<rect x="484.9" y="711.2" width="100.1" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1"/>
+<text x="535.0" y="726.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="535.0" dy="0">class, P(class)</tspan></text>
+<text x="100.0" y="928.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="100.0" dy="0">Risk assessment</tspan></text>
+<text x="100.0" y="947.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="100.0" dy="0">risk_probability = sum of P(classes 1–7) = P(not Benign)</tspan><tspan x="100.0" dy="18">documented thresholds: &gt; 0.8 Very High · &gt; 0.6 High · &gt; 0.4 Medium · &gt;</tspan><tspan x="100.0" dy="18">0.2 Low · else Minimal</tspan><tspan x="100.0" dy="18">as coded, the later if-statements override the earlier ones, so only Low</tspan><tspan x="100.0" dy="18">or Minimal is produced</tspan></text>
+<rect x="286.3" y="875.2" width="87.3" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#FBBF24" stroke-opacity="0.55" stroke-width="1"/>
+<text x="330.0" y="890.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="330.0" dy="0">probabilities</tspan></text>
+<text x="330.0" y="1172.8" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="middle"><tspan x="330.0" dy="0">Class = Benign?</tspan></text>
+<text x="84.0" y="1300.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="84.0" dy="0">Benign row</tspan></text>
+<text x="84.0" y="1319.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">listed in the live table</tspan></text>
+<text x="364.0" y="1300.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="364.0" dy="0">Suspicious row</tspan></text>
+<text x="364.0" y="1319.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="364.0" dy="0">table row + dashboard blink; no</tspan><tspan x="364.0" dy="18">blocking</tspan></text>
+<rect x="113.2" y="1156.8" width="33.6" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#4ADE80" stroke-opacity="0.55" stroke-width="1"/>
+<text x="130.0" y="1172.2" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="130.0" dy="0">yes</tspan></text>
+<rect x="506.3" y="1156.8" width="27.4" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#FB7185" stroke-opacity="0.55" stroke-width="1"/>
+<text x="520.0" y="1172.2" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="520.0" dy="0">no</tspan></text>
+<text x="700.0" y="594.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="700.0" dy="0">39-feature row</tspan></text>
+<text x="700.0" y="613.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="700.0" dy="0">read from flow_df by</tspan><tspan x="700.0" dy="18">FlowID</tspan></text>
+<text x="960.0" y="594.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="960.0" dy="0">Input normalisation</tspan></text>
+<text x="960.0" y="613.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="960.0" dy="0">ae_scaler.transform(X)</tspan><tspan x="960.0" dy="18">Normalizer(norm = l2), per-sample</tspan></text>
+<rect x="1052.3" y="499.2" width="75.4" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1090.0" y="514.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1090.0" dy="0">joblib.load</tspan></text>
+<text x="1304.0" y="594.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1304.0" dy="0">Autoencoder</tspan></text>
+<text x="1304.0" y="613.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1304.0" dy="0">Dense · ELU · loss MSE · Adam</tspan></text>
+<rect x="1461.1" y="499.2" width="119.9" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1521.0" y="514.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1521.0" dy="0">keras.load_model</tspan></text>
+<text x="1304.0" y="948.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1304.0" dy="0">Reconstruction and error</tspan></text>
+<text x="1304.0" y="967.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1304.0" dy="0">err = reconstruction − normalised input</tspan><tspan x="1304.0" dy="18">absolute error per feature</tspan></text>
+<text x="1304.0" y="1088.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1304.0" dy="0">Top-5 features</tspan></text>
+<text x="1304.0" y="1107.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1304.0" dy="0">np.argpartition on |error|</tspan><tspan x="1304.0" dy="18">plot_data {x: feature names, y: signed errors}</tspan></text>
+<text x="1304.0" y="1248.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1304.0" dy="0">Detail.jsx bar chart</tspan></text>
+<text x="1304.0" y="1267.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1304.0" dy="0">"Ranking features by reconstruct error"</tspan></text>
+<rect x="1419.3" y="892.2" width="71.4" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1455.0" y="907.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1455.0" dy="0">39 values</tspan></text>
+<rect x="1401.7" y="1169.2" width="106.6" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1455.0" y="1184.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1455.0" dy="0">JSON plot_data</tspan></text>
+<text x="1730.0" y="594.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1730.0" dy="0">39-feature row</tspan></text>
+<text x="1730.0" y="613.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1730.0" dy="0">read from flow_df by</tspan><tspan x="1730.0" dy="18">FlowID</tspan></text>
+<text x="1984.0" y="594.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1984.0" dy="0">LimeTabularExplainer</tspan></text>
+<text x="1984.0" y="613.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1984.0" dy="0">explain_instance(row, predict_proba,</tspan><tspan x="1984.0" dy="18">num_features = 6, top_labels = 1)</tspan><tspan x="1984.0" dy="18">perturbs the row and queries the Random</tspan><tspan x="1984.0" dy="18">Forest</tspan></text>
+<rect x="2105.1" y="499.2" width="59.8" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1"/>
+<text x="2135.0" y="514.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="2135.0" dy="0">dill.load</tspan></text>
+<text x="1714.0" y="818.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1714.0" dy="0">Explanation object</tspan></text>
+<text x="1714.0" y="837.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1714.0" dy="0">class_names (8) · predict_proba for this row · 6 local feature weights</tspan></text>
+<text x="1714.0" y="978.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1714.0" dy="0">Returned to the dashboard</tspan></text>
+<text x="1714.0" y="997.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1714.0" dy="0">class_names and predict_proba</tspan><tspan x="1714.0" dy="18">drawn as the Class Probabilities chart</tspan></text>
+<text x="2024.0" y="978.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="2024.0" dy="0">Computed, not returned</tspan></text>
+<text x="2024.0" y="997.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="2024.0" dy="0">the 6 feature weights are not included in</tspan><tspan x="2024.0" dy="18">the JSON response</tspan></text></g>
+<g id="layer-7-annotations"><text x="48.0" y="62.0" font-size="34" font-weight="700" fill="#F1F5F9" text-anchor="start">Machine Learning Architecture</text>
+<text x="48.0" y="94.0" font-size="16" font-weight="400" fill="#A8B3C7" text-anchor="start">Offline artifact provenance, runtime Random Forest classification, autoencoder reconstruction analysis and LIME explanation — no ensemble fusion</text>
+<line x1="48" y1="114" x2="2352" y2="114" stroke="#2A3A55" stroke-width="1"/>
+<g id="note-No-anomaly-v">
+<rect x="670.0" y="740.0" width="580.0" height="136.0" rx="10" fill="#FBBF24" fill-opacity="0.07"/>
+<rect x="670.0" y="740.0" width="580.0" height="136.0" rx="10" fill="none" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="684.0" y="766.0" font-size="14" font-weight="700" fill="#FBBF24" text-anchor="start">No anomaly verdict</text>
+<text x="684.0" y="786.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="684.0" dy="0">main.py applies no threshold to the reconstruction error and sets no anomaly flag.</tspan><tspan x="684.0" dy="18">The autoencoder never changes the class, the probability or the risk level; it only</tspan><tspan x="684.0" dy="18">feeds the top-5 error chart.</tspan><tspan x="684.0" dy="18">Its intended role is unknown-pattern analysis, but no zero-day detection is</tspan><tspan x="684.0" dy="18">implemented or measured.</tspan></text>
+</g>
+<g id="note-How-to-read-">
+<rect x="1700.0" y="1100.0" width="600.0" height="82.0" rx="10" fill="#A78BFA" fill-opacity="0.07"/>
+<rect x="1700.0" y="1100.0" width="600.0" height="82.0" rx="10" fill="none" stroke="#A78BFA" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1714.0" y="1126.0" font-size="14" font-weight="700" fill="#A78BFA" text-anchor="start">How to read LIME</text>
+<text x="1714.0" y="1146.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1714.0" dy="0">LIME fits a local surrogate around one prediction. It is an interpretation of the Random</tspan><tspan x="1714.0" dy="18">Forest output for that flow, not a classifier, and its weights are not proof of causality.</tspan></text>
+</g>
+<g id="note-No-model-fus">
+<rect x="48.0" y="1362.0" width="1020.0" height="82.0" rx="10" fill="#FBBF24" fill-opacity="0.07"/>
+<rect x="48.0" y="1362.0" width="1020.0" height="82.0" rx="10" fill="none" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="62.0" y="1388.0" font-size="14" font-weight="700" fill="#FBBF24" text-anchor="start">No model fusion</text>
+<text x="62.0" y="1408.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="62.0" dy="0">The Random Forest alone produces class, probability and risk for every flow. The autoencoder and LIME run separately for a selected flow (GET</tspan><tspan x="62.0" dy="18">/api/flow-detail, POST /api/submit-features); their outputs are not combined with the classifier and no voting or ensemble rule exists in the code.</tspan></text>
+</g>
+<g id="note-Scaling-in-t">
+<rect x="48.0" y="1480.0" width="1020.0" height="82.0" rx="10" fill="#38D9E6" fill-opacity="0.07"/>
+<rect x="48.0" y="1480.0" width="1020.0" height="82.0" rx="10" fill="none" stroke="#38D9E6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="62.0" y="1506.0" font-size="14" font-weight="700" fill="#38D9E6" text-anchor="start">Scaling in the saved artifacts</text>
+<text x="62.0" y="1526.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="62.0" dy="0">Autoencoder input: L2 Normalizer pipeline. scaler.pkl: MinMaxScaler, unused. Random Forest input: raw features. A StandardScaler exists only inside the</tspan><tspan x="62.0" dy="18">LIME explainer, although the README names StandardScaler.</tspan></text>
+</g></g>
+<g id="layer-8-legend"><g id="legend">
+<rect x="1100.0" y="1362.0" width="1252.0" height="130.0" rx="10" fill="#121B2F" fill-opacity="0.95" stroke="#2A3A55" stroke-width="1.2"/>
+<text x="1116.0" y="1389.0" font-size="14" font-weight="700" fill="#F1F5F9" text-anchor="start">Legend</text>
+<line x1="1116.0" y1="1412" x2="1166.0" y2="1412" stroke="#38D9E6" stroke-width="2.4"/>
+<path d="M1160.0,1407 L1168.0,1412 L1160.0,1417 Z" fill="#38D9E6"/>
+<text x="1180.0" y="1416.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Data flow (colour = domain)</text>
+<line x1="1116.0" y1="1438" x2="1166.0" y2="1438" stroke="#A78BFA" stroke-width="2.2" stroke-dasharray="2 4"/>
+<path d="M1160.0,1433 L1168.0,1438 L1160.0,1443 Z" fill="#A78BFA"/>
+<text x="1180.0" y="1442.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Artifact loaded at import time</text>
+<line x1="1116.0" y1="1464" x2="1166.0" y2="1464" stroke="#A78BFA" stroke-width="2.2" stroke-dasharray="8 5"/>
+<path d="M1160.0,1459 L1168.0,1464 L1160.0,1469 Z" fill="#A78BFA"/>
+<text x="1180.0" y="1468.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Offline preparation / training</text>
+<line x1="1734.0" y1="1412" x2="1784.0" y2="1412" stroke="#8AA0C0" stroke-width="1.9" stroke-dasharray="3 4"/>
+<path d="M1778.0,1407 L1786.0,1412 L1778.0,1417 Z" fill="#8AA0C0"/>
+<text x="1798.0" y="1416.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Computed value not forwarded</text>
+<rect x="1734.0" y="1429" width="50" height="16" rx="4" fill="none" stroke="#A78BFA" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="1798.0" y="1442.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Dashed border = offline stage</text>
+<rect x="1734.0" y="1455" width="50" height="16" rx="4" fill="#A78BFA" fill-opacity=".22" stroke="#A78BFA" stroke-width="1.4"/>
+<text x="1798.0" y="1468.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">ML model or artifact</text>
+</g></g>
+<g id="layer-9-footer-metadata"><text x="48.0" y="1584.0" font-size="12" font-weight="400" fill="#A8B3C7" text-anchor="start" opacity="0.85">IDS Architecture Documentation  ·  source: anupamkr1708/Intrusion-Detection-System @ 2a83b56 (2026-06-02)  ·  derived from a source-code audit of the repository</text>
+<text x="2352.0" y="1584.0" font-size="12" font-weight="400" fill="#A8B3C7" text-anchor="end" opacity="0.85">Diagram 3 of 7  ·  ids-machine-learning-architecture</text></g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0MDJiZjAxMy1mOWJlLTQ3ZjgtOTlhZC03ZTk5NmU1ZDkzNGEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaPv9gTeBRTlujf3XLMRnWEEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0MzBmZGQyNi1hZjE1LTRjZjUtYTViMy1kOTBlNmU3MDA4MjJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNocczWQSZIvM8Xwj8/8042pQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggoB/5H2IS0Y+cUHokNYLTvUFWu5VlZj7RqBYpA+py7o2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCZm07LzzA7K/v/SLV4PkygAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIF49hvWkzGA9snYizdZKnGOpl+r3zka75TV8+fBLgvJ0ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GZ4aZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQwMmJmMDEzLWY5YmUtNDdmOC05OWFkLTdlOTk2ZTVkOTM0YS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmJmMjE2ODA3LTRjOTUtNGM4OS05MTY1LTU1ZWNiN2FmYTdlN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCgH/kfYhLRj5xQeiQ1gtO9QVa7lWVmPtGoFikD6nLujaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggRCnFlxhjabUtIk3Xgg4/1kczry76rfIzhqzm+/5lWF2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggH+zD5DXL02q6Ctvj1B37Y/576/09n5fuBZ4BbaqKZSp0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIs7qR4DGFMNJbyHGwXNnBvru+zghNLYo4jloi9XXineqJi/JGi7CcQuuLkzRLaUMf5K7sXocUZ4VjVQs0E+z+0=</c2pa:manifest></metadata></svg>

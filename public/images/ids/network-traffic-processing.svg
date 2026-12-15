@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1520" width="2400" height="1520" font-family="Inter, 'IBM Plex Sans', Manrope, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+<title id="t">Network Data Acquisition and Feature Engineering</title><desc id="d">From the monitored interface to a 39-dimensional feature vector — packet parsing, bidirectional flow aggregation, termination and feature extraction</desc>
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40,0 H0 V40" fill="none" stroke="#A8B3C7" stroke-opacity="0.07" stroke-width="1"/></pattern><marker id="ah-cyan" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#38D9E6"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#A78BFA"/></marker><marker id="ah-orange" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#FBBF24"/></marker></defs>
+<g id="layer-1-background"><rect width="2400" height="1520" fill="#0B1020"/></g>
+<g id="layer-2-grid"><rect width="2400" height="1520" fill="url(#grid)"/></g>
+<g id="layer-3-architecture-zones"><g id="zone-z1">
+<rect x="48.0" y="136.0" width="752.0" height="900.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="48.0" y="136.0" width="752.0" height="40.0" rx="16" fill="#38D9E6" fill-opacity="0.1"/>
+<text x="66.0" y="163.0" font-size="18" font-weight="600" fill="#38D9E6" text-anchor="start">1 · ACQUISITION AND PACKET PARSING</text>
+<text x="433.4" y="163.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">main.py · PacketInfo.py</text>
+</g>
+<g id="zone-z2">
+<rect x="830.0" y="136.0" width="750.0" height="900.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="830.0" y="136.0" width="750.0" height="40.0" rx="16" fill="#38D9E6" fill-opacity="0.1"/>
+<text x="848.0" y="163.0" font-size="18" font-weight="600" fill="#38D9E6" text-anchor="start">2 · FLOW IDENTIFICATION AND AGGREGATION</text>
+<text x="1278.3" y="163.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">main.py · Flow.py</text>
+</g>
+<g id="zone-z3">
+<rect x="1610.0" y="136.0" width="742.0" height="900.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#A78BFA" stroke-width="1.6"/>
+<rect x="1610.0" y="136.0" width="742.0" height="40.0" rx="16" fill="#A78BFA" fill-opacity="0.1"/>
+<text x="1628.0" y="163.0" font-size="18" font-weight="600" fill="#A78BFA" text-anchor="start">3 · FEATURE EXTRACTION</text>
+<text x="1876.1" y="163.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">Flow.terminated() · FlowFeature.py</text>
+</g>
+<g id="zone-cat">
+<rect x="48.0" y="1060.0" width="2304.0" height="400.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#A78BFA" stroke-width="1.6"/>
+<rect x="48.0" y="1060.0" width="2304.0" height="40.0" rx="16" fill="#A78BFA" fill-opacity="0.1"/>
+<text x="66.0" y="1087.0" font-size="18" font-weight="600" fill="#A78BFA" text-anchor="start">THE 39 FEATURES — order as produced by Flow.terminated()</text>
+<text x="624.6" y="1087.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">group sizes sum to 39</text>
+</g></g>
+<g id="layer-4-component-shapes"><g id="node-nic">
+<rect x="70.0" y="196.0" width="300.0" height="130.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.8"/>
+<rect x="292.0" y="208.0" width="9.0" height="14.0" rx="2" fill="#38D9E6" fill-opacity="0.85"/>
+<rect x="307.0" y="208.0" width="9.0" height="14.0" rx="2" fill="#38D9E6" fill-opacity="0.85"/>
+<rect x="322.0" y="208.0" width="9.0" height="14.0" rx="2" fill="#38D9E6" fill-opacity="0.85"/>
+<rect x="337.0" y="208.0" width="9.0" height="14.0" rx="2" fill="#38D9E6" fill-opacity="0.85"/>
+<rect x="288" y="205" width="64" height="20" rx="4" fill="none" stroke="#38D9E6" stroke-width="1.2"/>
+</g>
+<g id="node-sniff">
+<polygon points="86,380 354,380 370,445.0 354,510 86,510 70,445.0" fill="#18243A" stroke="#38D9E6" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g id="node-pinfo">
+<polygon points="86,564 354,564 370,624.0 354,684 86,684 70,624.0" fill="#18243A" stroke="#38D9E6" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g id="node-meta">
+<rect x="420.0" y="196.0" width="360.0" height="420.0" rx="8" fill="#121B2F" stroke="#2A3A55" stroke-width="1.2"/>
+</g>
+<g id="node-key">
+<rect x="850.0" y="196.0" width="710.0" height="106.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="850.0" y="204.0" width="4.0" height="90.0" rx="2" fill="#38D9E6"/>
+</g>
+<g id="node-dec">
+<polygon points="1198.0,330 1313,401.3 1198.0,472.6 1083,401.3" fill="#18243A" stroke="#38D9E6" stroke-width="1.8"/>
+</g>
+<g id="node-oa">
+<rect x="850.0" y="540.0" width="216.0" height="100.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="850.0" y="548.0" width="4.0" height="84.0" rx="2" fill="#38D9E6"/>
+</g>
+<g id="node-ob">
+<rect x="1090.0" y="540.0" width="216.0" height="100.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="1090.0" y="548.0" width="4.0" height="84.0" rx="2" fill="#38D9E6"/>
+</g>
+<g id="node-oc">
+<rect x="1330.0" y="540.0" width="216.0" height="106.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="1330.0" y="548.0" width="4.0" height="90.0" rx="2" fill="#38D9E6"/>
+</g>
+<g id="node-state">
+<rect x="850.0" y="700.0" width="710.0" height="170.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="850.0" y="708.0" width="4.0" height="154.0" rx="2" fill="#38D9E6"/>
+</g>
+<g id="node-term">
+<polygon points="866,920 1544,920 1560,982.0 1544,1044 866,1044 850,982.0" fill="#18243A" stroke="#FBBF24" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g id="node-tz">
+<polygon points="1646,196 2314,196 2330,256.0 2314,316 1646,316 1630,256.0" fill="#18243A" stroke="#A78BFA" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g id="node-vec">
+<rect x="1635.0" y="375.0" width="340.0" height="130.0" rx="12" fill="#121B2F" fill-opacity="0.9" stroke="#A78BFA" stroke-width="1.2"/>
+<rect x="1630.0" y="380.0" width="340.0" height="130.0" rx="12" fill="#18243A" stroke="#A78BFA" stroke-width="2"/>
+<line x1="1937" y1="396" x2="1955" y2="402" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="1937" y1="408" x2="1955" y2="402" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="1955" y1="402" x2="1937" y2="408" stroke="#A78BFA" stroke-width="1.2"/>
+<circle cx="1937" cy="396" r="3.4" fill="#A78BFA"/>
+<circle cx="1937" cy="408" r="3.4" fill="#A78BFA"/>
+<circle cx="1955" cy="402" r="3.4" fill="#A78BFA"/>
+</g>
+<g id="node-md">
+<rect x="1990.0" y="380.0" width="340.0" height="130.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="1990.0" y="388.0" width="4.0" height="114.0" rx="2" fill="#38D9E6"/>
+</g>
+<g id="node-cl">
+<rect x="1630.0" y="590.0" width="340.0" height="140.0" rx="10" fill="#18243A" stroke="#A78BFA" stroke-width="1.6"/>
+<rect x="1630.0" y="598.0" width="4.0" height="124.0" rx="2" fill="#A78BFA"/>
+</g>
+<g id="node-rfn">
+<rect x="1635.0" y="795.0" width="340.0" height="110.0" rx="12" fill="#121B2F" fill-opacity="0.9" stroke="#A78BFA" stroke-width="1.2"/>
+<rect x="1630.0" y="800.0" width="340.0" height="110.0" rx="12" fill="#18243A" stroke="#A78BFA" stroke-width="2"/>
+<line x1="1937" y1="816" x2="1955" y2="822" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="1937" y1="828" x2="1955" y2="822" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="1955" y1="822" x2="1937" y2="828" stroke="#A78BFA" stroke-width="1.2"/>
+<circle cx="1937" cy="816" r="3.4" fill="#A78BFA"/>
+<circle cx="1937" cy="828" r="3.4" fill="#A78BFA"/>
+<circle cx="1955" cy="822" r="3.4" fill="#A78BFA"/>
+</g>
+<g id="node-out">
+<rect x="1990.0" y="590.0" width="340.0" height="140.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.6"/>
+<rect x="1990.0" y="598.0" width="4.0" height="124.0" rx="2" fill="#4DA3FF"/>
+</g>
+<g id="node-g0">
+<rect x="70.0" y="1112.0" width="430.0" height="118.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="70.0" y="1120.0" width="4.0" height="102.0" rx="2" fill="#38D9E6"/>
+</g>
+<g id="node-g1">
+<rect x="520.0" y="1112.0" width="430.0" height="118.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="520.0" y="1120.0" width="4.0" height="102.0" rx="2" fill="#38D9E6"/>
+</g>
+<g id="node-g2">
+<rect x="970.0" y="1112.0" width="430.0" height="118.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="970.0" y="1120.0" width="4.0" height="102.0" rx="2" fill="#38D9E6"/>
+</g>
+<g id="node-g3">
+<rect x="1420.0" y="1112.0" width="430.0" height="118.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="1420.0" y="1120.0" width="4.0" height="102.0" rx="2" fill="#38D9E6"/>
+</g>
+<g id="node-g4">
+<rect x="1870.0" y="1112.0" width="430.0" height="118.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="1870.0" y="1120.0" width="4.0" height="102.0" rx="2" fill="#38D9E6"/>
+</g>
+<g id="node-g5">
+<rect x="70.0" y="1264.0" width="430.0" height="118.0" rx="10" fill="#18243A" stroke="#A78BFA" stroke-width="1.6"/>
+<rect x="70.0" y="1272.0" width="4.0" height="102.0" rx="2" fill="#A78BFA"/>
+</g>
+<g id="node-g6">
+<rect x="520.0" y="1264.0" width="430.0" height="118.0" rx="10" fill="#18243A" stroke="#FBBF24" stroke-width="1.6"/>
+<rect x="520.0" y="1272.0" width="4.0" height="102.0" rx="2" fill="#FBBF24"/>
+</g>
+<g id="node-g7">
+<rect x="970.0" y="1264.0" width="430.0" height="118.0" rx="10" fill="#18243A" stroke="#A78BFA" stroke-width="1.6"/>
+<rect x="970.0" y="1272.0" width="4.0" height="102.0" rx="2" fill="#A78BFA"/>
+</g>
+<g id="node-g8">
+<rect x="1420.0" y="1264.0" width="430.0" height="118.0" rx="10" fill="#18243A" stroke="#A78BFA" stroke-width="1.6"/>
+<rect x="1420.0" y="1272.0" width="4.0" height="102.0" rx="2" fill="#A78BFA"/>
+</g></g>
+<g id="layer-5-connectors"><path d="M220.0,326.0 L220.0,380.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M220.0,510.0 L220.0,564.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M370.0,624.0 L395.0,624.0 L395.0,586.6 L420.0,586.6" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M1205.0,302.0 L1198.0,330.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M1083.0,401.3 L958.0,401.3 L958.0,540.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M1198.0,472.6 L1198.0,540.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M1313.0,401.3 L1438.0,401.3 L1438.0,540.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M958.0,640.0 L958.0,700.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M1198.0,640.0 L1198.0,700.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M1438.0,646.0 L1438.0,700.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M1205.0,870.0 L1205.0,920.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M1805.0,316.0 L1800.0,380.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-purple)"/>
+<path d="M2155.0,316.0 L2160.0,380.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M1800.0,510.0 L1800.0,590.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-purple)"/>
+<path d="M1800.0,730.0 L1800.0,800.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-purple)"/>
+<path d="M2160.0,510.0 L2160.0,590.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M1970.0,855.0 L2160.0,855.0 L2160.0,730.0" fill="none" stroke="#FBBF24" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-orange)"/>
+<path d="M1560.0,982.0 L1595.0,982.0 L1595.0,256.0 L1630.0,256.0" fill="none" stroke="#FBBF24" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-orange)"/>
+<path d="M780.0,406.0 L820.0,406.0 L820.0,249.0 L850.0,249.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/></g>
+<g id="layer-6-component-and-connector-labels"><text x="84.0" y="224.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="84.0" dy="0">Network interface</tspan></text>
+<text x="84.0" y="243.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">Scapy default interface</tspan><tspan x="84.0" dy="18">no iface argument, no BPF filter</tspan><tspan x="84.0" dy="18">scope = traffic visible to this NIC</tspan></text>
+<text x="100.0" y="408.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="100.0" dy="0">Scapy capture loop</tspan></text>
+<text x="100.0" y="427.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="100.0" dy="0">sniff(prn=newPacket) inside</tspan><tspan x="100.0" dy="18">snif_and_detect()</tspan><tspan x="100.0" dy="18">background task, started on first</tspan><tspan x="100.0" dy="18">Socket.IO client of /test</tspan></text>
+<text x="100.0" y="592.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="100.0" dy="0">Packet parsing</tspan></text>
+<text x="100.0" y="611.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="100.0" dy="0">newPacket(p) fills a PacketInfo object</tspan><tspan x="100.0" dy="18">one object per captured packet</tspan></text>
+<rect x="189.9" y="334.5" width="60.3" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="220.0" y="350.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="220.0" dy="0">raw</tspan><tspan x="220.0" dy="15.5">packets</tspan></text>
+<rect x="187.6" y="518.5" width="64.8" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="220.0" y="534.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="220.0" dy="0">Scapy</tspan><tspan x="220.0" dy="15.5">packet p</tspan></text>
+<text x="434.0" y="224.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="434.0" dy="0">Packet metadata (PacketInfo)</tspan></text>
+<text x="434.0" y="243.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="434.0" dy="0">Addresses: src, dest (IPv4 layer required)</tspan><tspan x="434.0" dy="18">Ports: src_port, dest_port (TCP / UDP)</tspan><tspan x="434.0" dy="18">Protocol: TCP or UDP</tspan><tspan x="434.0" dy="18">Timestamp: p.time</tspan><tspan x="434.0" dy="18">TCP flags: PSH, FIN, SYN, ACK, URG, RST</tspan><tspan x="434.0" dy="18">Sizes: payload_bytes, header_bytes, packet_size (L4</tspan><tspan x="434.0" dy="18">length)</tspan><tspan x="434.0" dy="18">TCP window: win_bytes</tspan><tspan x="434.0" dy="18">Directional IDs: fwd_id, bwd_id</tspan><tspan x="434.0" dy="18">Process: PID + name via psutil.net_connections()</tspan></text>
+<rect x="372.2" y="621.5" width="45.7" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="395.0" y="637.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="395.0" dy="0">fields</tspan><tspan x="395.0" dy="15.5">set</tspan></text>
+<text x="864.0" y="224.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="864.0" dy="0">Flow key (bidirectional 5-tuple)</tspan></text>
+<text x="864.0" y="243.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="864.0" dy="0">fwd_id = src-dst-sport-dport-protocol</tspan><tspan x="864.0" dy="18">bwd_id = dst-src-dport-sport-protocol</tspan><tspan x="864.0" dy="18">looked up in current_flows{} (dict keyed by fwd_id)</tspan></text>
+<text x="1198.0" y="388.6" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="middle"><tspan x="1198.0" dy="0">Existing flow?</tspan></text>
+<text x="1198.0" y="407.6" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="middle"><tspan x="1198.0" dy="0">fwd_id or bwd_id in</tspan><tspan x="1198.0" dy="18">current_flows</tspan></text>
+<text x="864.0" y="568.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="864.0" dy="0">Forward packet</tspan></text>
+<text x="864.0" y="587.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="864.0" dy="0">fwd_id found</tspan><tspan x="864.0" dy="18">flow.new(pkt, 'fwd')</tspan></text>
+<text x="1104.0" y="568.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1104.0" dy="0">Backward packet</tspan></text>
+<text x="1104.0" y="587.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1104.0" dy="0">bwd_id found</tspan><tspan x="1104.0" dy="18">flow.new(pkt, 'bwd')</tspan></text>
+<text x="1344.0" y="568.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1344.0" dy="0">New flow</tspan></text>
+<text x="1344.0" y="587.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1344.0" dy="0">no match</tspan><tspan x="1344.0" dy="18">Flow(pkt) stored under</tspan><tspan x="1344.0" dy="18">fwd_id</tspan></text>
+<rect x="933.5" y="382.8" width="52.9" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="960.0" y="398.3" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="960.0" dy="0">fwd_id</tspan><tspan x="960.0" dy="15.5">match</tspan></text>
+<rect x="1170.2" y="486.5" width="55.5" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1198.0" y="502.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1198.0" dy="0">bwd_id</tspan><tspan x="1198.0" dy="15.5">match</tspan></text>
+<rect x="1411.0" y="382.8" width="50.0" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1436.0" y="398.3" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1436.0" dy="0">no</tspan><tspan x="1436.0" dy="15.5">match</tspan></text>
+<text x="864.0" y="728.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="864.0" dy="0">Flow state (Flow object)</tspan></text>
+<text x="864.0" y="747.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="864.0" dy="0">packet lists: all / forward / backward · counters: packet_count, fwd_packet_count, bwd_packet_count</tspan><tspan x="864.0" dy="18">timestamps: flowStartTime, flowLastSeen, fwdLastSeen, bwdLastSeen</tspan><tspan x="864.0" dy="18">IAT lists in microseconds: flow, forward, backward</tspan><tspan x="864.0" dy="18">active / idle lists (gap threshold = 5 s) · running payload-length maxima and minima · TCP flag presence</tspan></text>
+<text x="880.0" y="948.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="880.0" dy="0">Flow termination — any one of three triggers</tspan></text>
+<text x="880.0" y="967.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="880.0" dy="0">FIN or RST flag on a packet of the flow (either direction)</tspan><tspan x="880.0" dy="18">more than 600 s since last packet — evaluated only when the next packet of that flow arrives; a new</tspan><tspan x="880.0" dy="18">flow then starts</tspan><tspan x="880.0" dy="18">sniff() returns — remaining flows are flushed (not reached while capturing)</tspan></text>
+<rect x="1147.0" y="884.2" width="116.0" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1205.0" y="899.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1205.0" dy="0">each new packet</tspan></text>
+<text x="1660.0" y="224.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1660.0" dy="0">Flow.terminated()</tspan></text>
+<text x="1660.0" y="243.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1660.0" dy="0">computes flow duration, mean / std / min / max of packet lengths and IATs, rate, active and idle</tspan><tspan x="1660.0" dy="18">statistics</tspan><tspan x="1660.0" dy="18">FlowFeatures object (94 getters/setters) is the container; returns a 48-value list</tspan></text>
+<text x="1644.0" y="408.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1644.0" dy="0">39-feature vector</tspan></text>
+<text x="1644.0" y="427.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1644.0" dy="0">first 39 values, order identical to ae_features,</tspan><tspan x="1644.0" dy="18">the autoencoder pipeline and the LIME</tspan><tspan x="1644.0" dy="18">explainer</tspan></text>
+<text x="2004.0" y="408.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="2004.0" dy="0">9 metadata fields</tspan></text>
+<text x="2004.0" y="427.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="2004.0" dy="0">Src, SrcPort, Dest, DestPort, Protocol,</tspan><tspan x="2004.0" dy="18">FlowStartTime, FlowLastSeen, PName, PID</tspan></text>
+<text x="1644.0" y="618.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1644.0" dy="0">classify(features)</tspan></text>
+<text x="1644.0" y="637.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1644.0" dy="0">inf / -inf → NaN, values cast to float</tspan><tspan x="1644.0" dy="18">per-source-IP counter updated</tspan><tspan x="1644.0" dy="18">rows containing NaN are skipped</tspan></text>
+<rect x="1757.9" y="531.5" width="84.2" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1800.0" y="547.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1800.0" dy="0">raw floats</tspan><tspan x="1800.0" dy="15.5">(no scaling)</tspan></text>
+<text x="1644.0" y="828.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1644.0" dy="0">Random Forest input</tspan></text>
+<text x="1644.0" y="847.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1644.0" dy="0">predict / predict_proba on the 39 raw values</tspan><tspan x="1644.0" dy="18">see ids-machine-learning-architecture.svg</tspan></text>
+<text x="2004.0" y="618.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="2004.0" dy="0">Result record</tspan></text>
+<text x="2004.0" y="637.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="2004.0" dy="0">metadata + classification + probability + risk</tspan><tspan x="2004.0" dy="18">become the newresult payload</tspan></text>
+<rect x="2109.5" y="531.5" width="101.0" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="2160.0" y="547.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="2160.0" dy="0">5-tuple, times,</tspan><tspan x="2160.0" dy="15.5">app, PID</tspan></text>
+<rect x="2128.8" y="826.5" width="62.5" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#FBBF24" stroke-opacity="0.55" stroke-width="1"/>
+<text x="2160.0" y="842.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="2160.0" dy="0">class, P,</tspan><tspan x="2160.0" dy="15.5">risk</tspan></text>
+<rect x="1555.9" y="541.5" width="78.2" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#FBBF24" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1595.0" y="557.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1595.0" dy="0">flow</tspan><tspan x="1595.0" dy="15.5">terminated</tspan></text>
+<rect x="793.3" y="281.5" width="53.5" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="820.0" y="297.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="820.0" dy="0">packet</tspan><tspan x="820.0" dy="15.5">object</tspan></text>
+<text x="84.0" y="1140.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="84.0" dy="0">Flow timing · 1</tspan></text>
+<text x="84.0" y="1159.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">FlowDuration (µs)</tspan></text>
+<text x="534.0" y="1140.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="534.0" dy="0">Backward packet length · 4</tspan></text>
+<text x="534.0" y="1159.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="534.0" dy="0">BwdPacketLenMax, Min, Mean, Std</tspan></text>
+<text x="984.0" y="1140.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="984.0" dy="0">Flow IAT · 4</tspan></text>
+<text x="984.0" y="1159.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="984.0" dy="0">FlowIATMean, Std, Max, Min</tspan></text>
+<text x="1434.0" y="1140.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1434.0" dy="0">Forward IAT · 5</tspan></text>
+<text x="1434.0" y="1159.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1434.0" dy="0">FwdIATTotal, Mean, Std, Max, Min</tspan></text>
+<text x="1884.0" y="1140.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1884.0" dy="0">Backward IAT · 5</tspan></text>
+<text x="1884.0" y="1159.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1884.0" dy="0">BwdIATTotal, Mean, Std, Max, Min</tspan></text>
+<text x="84.0" y="1292.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="84.0" dy="0">Rate and packet length · 5</tspan></text>
+<text x="84.0" y="1311.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">FwdPackets/s, MaxPacketLen, PacketLenMean, PacketLenStd,</tspan><tspan x="84.0" dy="18">PacketLenVar</tspan></text>
+<text x="534.0" y="1292.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="534.0" dy="0">TCP flags · 6</tspan></text>
+<text x="534.0" y="1311.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="534.0" dy="0">FwdPSHFlags, FINFlagCount, SYNFlagCount, PSHFlagCount,</tspan><tspan x="534.0" dy="18">ACKFlagCount, URGFlagCount</tspan></text>
+<text x="984.0" y="1292.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="984.0" dy="0">Sizes and windows · 4</tspan></text>
+<text x="984.0" y="1311.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="984.0" dy="0">AvgPacketSize, AvgBwdSegmentSize, InitWinBytesFwd,</tspan><tspan x="984.0" dy="18">InitWinBytesBwd</tspan></text>
+<text x="1434.0" y="1292.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1434.0" dy="0">Active and idle · 5</tspan></text>
+<text x="1434.0" y="1311.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1434.0" dy="0">ActiveMin, IdleMean, IdleStd, IdleMax, IdleMin</tspan></text></g>
+<g id="layer-7-annotations"><text x="48.0" y="62.0" font-size="34" font-weight="700" fill="#F1F5F9" text-anchor="start">Network Data Acquisition and Feature Engineering</text>
+<text x="48.0" y="94.0" font-size="16" font-weight="400" fill="#A8B3C7" text-anchor="start">From the monitored interface to a 39-dimensional feature vector — packet parsing, bidirectional flow aggregation, termination and feature extraction</text>
+<line x1="48" y1="114" x2="2352" y2="114" stroke="#2A3A55" stroke-width="1"/>
+<g id="note-Dropped-at-t">
+<rect x="420.0" y="650.0" width="360.0" height="82.0" rx="10" fill="#38D9E6" fill-opacity="0.07"/>
+<rect x="420.0" y="650.0" width="360.0" height="82.0" rx="10" fill="none" stroke="#38D9E6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="434.0" y="676.0" font-size="14" font-weight="700" fill="#38D9E6" text-anchor="start">Dropped at the parser</text>
+<text x="434.0" y="696.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="434.0" dy="0">Packets without an IPv4 layer raise AttributeError</tspan><tspan x="434.0" dy="18">in newPacket() and are ignored.</tspan></text>
+</g>
+<g id="note-Implementati">
+<rect x="70.0" y="760.0" width="710.0" height="118.0" rx="10" fill="#FBBF24" fill-opacity="0.07"/>
+<rect x="70.0" y="760.0" width="710.0" height="118.0" rx="10" fill="none" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="84.0" y="786.0" font-size="14" font-weight="700" fill="#FBBF24" text-anchor="start">Implementation notes (from source)</text>
+<text x="84.0" y="806.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">Packet size is the length of the TCP/UDP layer, not the whole IP packet.</tspan><tspan x="84.0" dy="18">PID / process name come from a per-packet psutil.net_connections() port match.</tspan><tspan x="84.0" dy="18">Flag fields are booleans per packet; no raw packet payload is retained.</tspan><tspan x="84.0" dy="18">Timestamps use the capture time (p.time), so flow timing follows the wire, not processing time.</tspan></text>
+</g>
+<g id="note-Quirks-visib">
+<rect x="1630.0" y="930.0" width="700.0" height="82.0" rx="10" fill="#FBBF24" fill-opacity="0.07"/>
+<rect x="1630.0" y="930.0" width="700.0" height="82.0" rx="10" fill="none" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1644.0" y="956.0" font-size="14" font-weight="700" fill="#FBBF24" text-anchor="start">Quirks visible in the code</text>
+<text x="1644.0" y="976.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1644.0" dy="0">Flag counts are 0/1 presence flags; FwdPSHFlags is driven by the URG flag; no packet counts or byte</tspan><tspan x="1644.0" dy="18">totals are in the vector.</tspan></text>
+</g></g>
+<g id="layer-8-legend"><g id="legend">
+<rect x="1880.0" y="1264.0" width="440.0" height="156.0" rx="10" fill="#121B2F" fill-opacity="0.95" stroke="#2A3A55" stroke-width="1.2"/>
+<text x="1896.0" y="1291.0" font-size="14" font-weight="700" fill="#F1F5F9" text-anchor="start">Legend</text>
+<line x1="1896.0" y1="1314" x2="1946.0" y2="1314" stroke="#38D9E6" stroke-width="2.4"/>
+<path d="M1940.0,1309 L1948.0,1314 L1940.0,1319 Z" fill="#38D9E6"/>
+<text x="1960.0" y="1318.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Data flow (colour = domain)</text>
+<rect x="1896.0" y="1331" width="50" height="16" rx="4" fill="#38D9E6" fill-opacity=".22" stroke="#38D9E6" stroke-width="1.4"/>
+<text x="1960.0" y="1344.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Packets, flows, metadata</text>
+<rect x="1896.0" y="1357" width="50" height="16" rx="4" fill="#A78BFA" fill-opacity=".22" stroke="#A78BFA" stroke-width="1.4"/>
+<text x="1960.0" y="1370.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Features and ML input</text>
+<rect x="1896.0" y="1383" width="50" height="16" rx="4" fill="#FBBF24" fill-opacity=".22" stroke="#FBBF24" stroke-width="1.4"/>
+<text x="1960.0" y="1396.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Termination, flags, quirks</text>
+</g></g>
+<g id="layer-9-footer-metadata"><text x="48.0" y="1494.0" font-size="12" font-weight="400" fill="#A8B3C7" text-anchor="start" opacity="0.85">IDS Architecture Documentation  ·  source: anupamkr1708/Intrusion-Detection-System @ 2a83b56 (2026-06-02)  ·  derived from a source-code audit of the repository</text>
+<text x="2352.0" y="1494.0" font-size="12" font-weight="400" fill="#A8B3C7" text-anchor="end" opacity="0.85">Diagram 2 of 7  ·  ids-network-traffic-processing</text></g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplZDJhMmE1Ni1mOWI3LTRjZmUtOGI2OC1iZWM4NzFiYzg1NWIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOMhg2T0/apWhxzg/+xoIz4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0OTQ2Mjk3NS01NTQzLTQ2MmEtOWNmMi0yMjdjNWYyOTAwOWJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNobrc4GQpVCojoIkbS5YIusQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggUwx6KcrjjMgyEUK9HYXcgg/yCNie+RcjFAG/vl1oNOekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKxrUMwUH3XJnNVO2HRivRgAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMpybXIUNrx/v2g3rvv8AGlqYLbJLwINZyvbi4xSDFFVZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GYE6Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmVkMmEyYTU2LWY5YjctNGNmZS04YjY4LWJlYzg3MWJjODU1Yi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjkzOWFkYTU2LTE5MGEtNGZiNS1iMTkxLTUyOWQwZTlkOTY2MnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBTDHopyuOMyDIRQr0dhdyCD/II2J75FyMUAb++XWg056JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg4hLS+wm4Y0F2xLOwsl+cwrnivry7ZTS9YbVmDrnW2J+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg01yPU3aKJ5PaW4oUMJbVgx+2RiiAaI8PdGaBIM/XaTJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGOkthG/Lla4b7wy5krn7+s8MDAIrOwCCbbpkMCefBb4OcIt2VgRHJZhbjYZCcyzenKMmCdnSTYyCAUm8qnAMaM=</c2pa:manifest></metadata></svg>

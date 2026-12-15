@@ -1,67 +1,38 @@
-'use client'
-
-import dynamic from 'next/dynamic'
-import { Suspense } from 'react'
-import { Navigation } from '@/components/nav/Navigation'
-import { Footer } from '@/components/footer/Footer'
-import { Skeleton } from '@/components/shared/Skeleton'
-import { SystemLoader } from '@/components/shared/SystemLoader'
-import { CustomCursor } from '@/components/shared/CustomCursor'
-import { GrainOverlay } from '@/components/shared/GrainOverlay'
-import { SystemBridge } from '@/components/hero/SystemBridge'
-
-const VideoIntro = dynamic(
-  () => import('@/components/hero/VideoIntro').then((mod) => mod.VideoIntro),
-  {
-    ssr: false,
-    loading: () => <Skeleton height="100vh" />,
-  }
-)
-
-const AmbientField = dynamic(
-  () => import('@/components/shared/AmbientField').then((mod) => mod.AmbientField),
-  {
-    ssr: false,
-  }
-)
-
-const SystemField = dynamic(
-  () => import('@/components/shared/SystemField').then((mod) => mod.SystemField),
-  {
-    ssr: false,
-  }
-)
-
-const AboutSection = dynamic(() => import('@/components/about/AboutSection').then((mod) => mod.AboutSection))
-const MetricsSection = dynamic(() => import('@/components/about/MetricsSection').then((mod) => mod.MetricsSection))
-const ExperienceSection = dynamic(() => import('@/components/experience/ExperienceSection').then((mod) => mod.ExperienceSection))
-const ProjectsSection = dynamic(() => import('@/components/projects/ProjectsSection'))
-const SkillsSection = dynamic(() => import('@/components/skills/SkillsSection').then((mod) => mod.SkillsSection))
-const ContactSection = dynamic(() => import('@/components/contact/ContactSection').then((mod) => mod.ContactSection))
+import { SceneLoader } from '@/components/scene/SceneLoader'
+import { Header } from '@/components/layout/Header'
+import { Footer } from '@/components/layout/Footer'
+import { Hero } from '@/components/sections/Hero'
+import { Philosophy } from '@/components/sections/Philosophy'
+import { Work } from '@/components/sections/Work'
+import { Experience } from '@/components/sections/Experience'
+import { Projects } from '@/components/sections/Projects'
+import { Impact } from '@/components/sections/Impact'
+import { Stack } from '@/components/sections/Stack'
+import { Contact } from '@/components/sections/Contact'
 
 export default function HomePage() {
   return (
     <>
-      <SystemLoader />
-      <CustomCursor />
-      <AmbientField />
-      <SystemField />
-      <GrainOverlay />
-      <Navigation />
-      <main>
-        <Suspense fallback={<Skeleton height="100vh" />}>
-          <VideoIntro />
-        </Suspense>
-
-        <SystemBridge />
-        <AboutSection />
-        <MetricsSection />
-        <ExperienceSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <ContactSection />
+      <SceneLoader />
+      {/* Reading veil: keeps text legible over the graph while the right side stays vivid. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-[1] bg-ink/40 md:bg-[linear-gradient(90deg,rgba(7,10,18,0.62)_0%,rgba(7,10,18,0.3)_48%,rgba(7,10,18,0)_82%)]"
+      />
+      <Header />
+      <main className="relative z-10">
+        <Hero />
+        <Philosophy />
+        <Work />
+        <Projects />
+        <Experience />
+        <Impact />
+        <Stack />
+        <Contact />
       </main>
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </>
   )
 }

@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1890" width="2400" height="1890" font-family="Inter, 'IBM Plex Sans', Manrope, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+<title id="t">Authentication and User Access Architecture</title><desc id="d">Registration, login, JWT issuance, client-side session state and route guards, and the JWT-protected /me endpoint — as implemented</desc>
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40,0 H0 V40" fill="none" stroke="#A8B3C7" stroke-opacity="0.07" stroke-width="1"/></pattern><marker id="ah-blue" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#4DA3FF"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#4ADE80"/></marker></defs>
+<g id="layer-1-background"><rect width="2400" height="1890" fill="#0B1020"/></g>
+<g id="layer-2-grid"><rect width="2400" height="1890" fill="url(#grid)"/></g>
+<g id="layer-3-architecture-zones"><g id="zone-fA262">
+<rect x="48.0" y="262.0" width="2304.0" height="356.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#4DA3FF" stroke-width="1.6"/>
+<rect x="48.0" y="262.0" width="2304.0" height="40.0" rx="16" fill="#4DA3FF" fill-opacity="0.1"/>
+<text x="66.0" y="289.0" font-size="18" font-weight="600" fill="#4DA3FF" text-anchor="start">A · REGISTRATION</text>
+<text x="244.2" y="289.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">POST /api/au/register</text>
+</g>
+<g id="zone-fB634">
+<rect x="48.0" y="634.0" width="2304.0" height="392.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#4DA3FF" stroke-width="1.6"/>
+<rect x="48.0" y="634.0" width="2304.0" height="40.0" rx="16" fill="#4DA3FF" fill-opacity="0.1"/>
+<text x="66.0" y="661.0" font-size="18" font-weight="600" fill="#4DA3FF" text-anchor="start">B · LOGIN AND JWT ISSUANCE</text>
+<text x="355.3" y="661.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">POST /api/au/login</text>
+</g>
+<g id="zone-fC1042">
+<rect x="48.0" y="1042.0" width="2304.0" height="248.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#FBBF24" stroke-width="1.6"/>
+<rect x="48.0" y="1042.0" width="2304.0" height="40.0" rx="16" fill="#FBBF24" fill-opacity="0.1"/>
+<text x="66.0" y="1069.0" font-size="18" font-weight="600" fill="#FBBF24" text-anchor="start">C · SESSION STATE AND ROUTE GUARDS (client side only)</text>
+<text x="599.7" y="1069.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">isAuthenticated drives every ProtectedRoute</text>
+</g>
+<g id="zone-fD1306">
+<rect x="48.0" y="1306.0" width="2304.0" height="320.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#A78BFA" stroke-width="1.6"/>
+<rect x="48.0" y="1306.0" width="2304.0" height="40.0" rx="16" fill="#A78BFA" fill-opacity="0.1"/>
+<text x="66.0" y="1333.0" font-size="18" font-weight="600" fill="#A78BFA" text-anchor="start">D · GET /api/au/me — implemented, never called by the client</text>
+<text x="623.9" y="1333.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">the only JWT-protected route</text>
+</g></g>
+<g id="layer-4-component-shapes"><g id="node-a_guard">
+<rect x="50.0" y="142.0" width="280.0" height="108.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.8"/>
+<path d="M50.0,164 V152 Q50.0,142 60.0,142 H320.0 Q330.0,142 330.0,152 V164 Z" fill="#4DA3FF" fill-opacity="0.18"/>
+<circle cx="64.0" cy="153" r="3.2" fill="#4DA3FF" fill-opacity="0.9"/>
+<circle cx="77.0" cy="153" r="3.2" fill="#4DA3FF" fill-opacity="0.65"/>
+<circle cx="90.0" cy="153" r="3.2" fill="#4DA3FF" fill-opacity="0.4"/>
+</g>
+<g id="node-a_ctx">
+<rect x="380.0" y="142.0" width="280.0" height="108.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.8"/>
+<path d="M380.0,164 V152 Q380.0,142 390.0,142 H650.0 Q660.0,142 660.0,152 V164 Z" fill="#4DA3FF" fill-opacity="0.18"/>
+<circle cx="394.0" cy="153" r="3.2" fill="#4DA3FF" fill-opacity="0.9"/>
+<circle cx="407.0" cy="153" r="3.2" fill="#4DA3FF" fill-opacity="0.65"/>
+<circle cx="420.0" cy="153" r="3.2" fill="#4DA3FF" fill-opacity="0.4"/>
+</g>
+<g id="node-a_forms">
+<rect x="710.0" y="142.0" width="280.0" height="92.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.8"/>
+<path d="M710.0,164 V152 Q710.0,142 720.0,142 H980.0 Q990.0,142 990.0,152 V164 Z" fill="#4DA3FF" fill-opacity="0.18"/>
+<circle cx="724.0" cy="153" r="3.2" fill="#4DA3FF" fill-opacity="0.9"/>
+<circle cx="737.0" cy="153" r="3.2" fill="#4DA3FF" fill-opacity="0.65"/>
+<circle cx="750.0" cy="153" r="3.2" fill="#4DA3FF" fill-opacity="0.4"/>
+</g>
+<g id="node-a_svc">
+<rect x="1040.0" y="142.0" width="280.0" height="92.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.8"/>
+<path d="M1040.0,164 V152 Q1040.0,142 1050.0,142 H1310.0 Q1320.0,142 1320.0,152 V164 Z" fill="#4DA3FF" fill-opacity="0.18"/>
+<circle cx="1054.0" cy="153" r="3.2" fill="#4DA3FF" fill-opacity="0.9"/>
+<circle cx="1067.0" cy="153" r="3.2" fill="#4DA3FF" fill-opacity="0.65"/>
+<circle cx="1080.0" cy="153" r="3.2" fill="#4DA3FF" fill-opacity="0.4"/>
+</g>
+<g id="node-a_exp">
+<rect x="1370.0" y="142.0" width="280.0" height="92.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.6"/>
+<rect x="1370.0" y="150.0" width="4.0" height="76.0" rx="2" fill="#4DA3FF"/>
+</g>
+<g id="node-a_mw">
+<rect x="1700.0" y="142.0" width="280.0" height="92.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.6"/>
+<rect x="1700.0" y="150.0" width="4.0" height="76.0" rx="2" fill="#4DA3FF"/>
+</g>
+<g id="node-a_mongo">
+<path d="M2030.0,153 V227 A140.0,11 0 0 0 2310.0,227 V153" fill="#18243A" stroke="#4ADE80" stroke-width="1.8"/>
+<ellipse cx="2170.0" cy="153" rx="140.0" ry="11" fill="#121B2F" stroke="#4ADE80" stroke-width="1.8"/>
+</g></g>
+<g id="layer-5-connectors"><line x1="2170" y1="242" x2="2170" y2="1634" stroke="#8AA0C0" stroke-width="1.2" stroke-dasharray="3 5" stroke-opacity=".55"/>
+<line x1="1840" y1="242" x2="1840" y2="1634" stroke="#8AA0C0" stroke-width="1.2" stroke-dasharray="3 5" stroke-opacity=".55"/>
+<line x1="1510" y1="242" x2="1510" y2="1634" stroke="#8AA0C0" stroke-width="1.2" stroke-dasharray="3 5" stroke-opacity=".55"/>
+<line x1="1180" y1="242" x2="1180" y2="1634" stroke="#8AA0C0" stroke-width="1.2" stroke-dasharray="3 5" stroke-opacity=".55"/>
+<line x1="850" y1="242" x2="850" y2="1634" stroke="#8AA0C0" stroke-width="1.2" stroke-dasharray="3 5" stroke-opacity=".55"/>
+<line x1="520" y1="242" x2="520" y2="1634" stroke="#8AA0C0" stroke-width="1.2" stroke-dasharray="3 5" stroke-opacity=".55"/>
+<line x1="190" y1="242" x2="190" y2="1634" stroke="#8AA0C0" stroke-width="1.2" stroke-dasharray="3 5" stroke-opacity=".55"/>
+<path d="M854.0,320.0 L1176.0,320.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-blue)"/>
+<path d="M1184.0,356.0 L1506.0,356.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#ah-blue)"/>
+<path d="M1514.0,392.0 L2166.0,392.0" fill="none" stroke="#4ADE80" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-green)"/>
+<path d="M2166.0,428.0 L1514.0,428.0" fill="none" stroke="#4ADE80" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-green)"/>
+<path d="M1513.0,458.0 L1554.0,458.0 L1554.0,476.0 L1514.0,476.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-blue)"/>
+<path d="M1514.0,510.0 L2166.0,510.0" fill="none" stroke="#4ADE80" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-green)"/>
+<path d="M1506.0,546.0 L1184.0,546.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#ah-blue)"/>
+<path d="M846.0,582.0 L524.0,582.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="10 3 2 3" marker-end="url(#ah-blue)"/>
+<path d="M854.0,692.0 L1176.0,692.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-blue)"/>
+<path d="M1184.0,728.0 L1506.0,728.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#ah-blue)"/>
+<path d="M1514.0,764.0 L2166.0,764.0" fill="none" stroke="#4ADE80" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-green)"/>
+<path d="M1513.0,794.0 L1554.0,794.0 L1554.0,812.0 L1514.0,812.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-blue)"/>
+<path d="M1513.0,840.0 L1554.0,840.0 L1554.0,858.0 L1514.0,858.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="10 3 2 3" marker-end="url(#ah-blue)"/>
+<path d="M1506.0,892.0 L1184.0,892.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#ah-blue)"/>
+<path d="M846.0,928.0 L524.0,928.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="10 3 2 3" marker-end="url(#ah-blue)"/>
+<path d="M846.0,964.0 L524.0,964.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="10 3 2 3" marker-end="url(#ah-blue)"/>
+<path d="M194.0,1100.0 L516.0,1100.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="10 3 2 3" marker-end="url(#ah-blue)"/>
+<path d="M516.0,1136.0 L194.0,1136.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="10 3 2 3" marker-end="url(#ah-blue)"/>
+<path d="M523.0,1166.0 L564.0,1166.0 L564.0,1184.0 L524.0,1184.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="10 3 2 3" marker-end="url(#ah-blue)"/>
+<path d="M194.0,1218.0 L516.0,1218.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="10 3 2 3" marker-end="url(#ah-blue)"/>
+<path d="M1184.0,1364.0 L1506.0,1364.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#ah-blue)"/>
+<path d="M1514.0,1400.0 L1836.0,1400.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="10 3 2 3" marker-end="url(#ah-blue)"/>
+<path d="M1843.0,1430.0 L1884.0,1430.0 L1884.0,1448.0 L1844.0,1448.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="10 3 2 3" marker-end="url(#ah-blue)"/>
+<path d="M1836.0,1482.0 L1514.0,1482.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="10 3 2 3" marker-end="url(#ah-blue)"/>
+<path d="M1514.0,1518.0 L2166.0,1518.0" fill="none" stroke="#4ADE80" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-green)"/>
+<path d="M1506.0,1554.0 L1184.0,1554.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#ah-blue)"/></g>
+<g id="layer-6-component-and-connector-labels"><text x="64.0" y="190.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="64.0" dy="0">Route guard</tspan></text>
+<text x="64.0" y="209.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="64.0" dy="0">App.jsx · ProtectedRoute /</tspan><tspan x="64.0" dy="18">UnauthenticatedRoute</tspan></text>
+<text x="394.0" y="190.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="394.0" dy="0">AuthContext + localStorage</tspan></text>
+<text x="394.0" y="209.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="394.0" dy="0">isAuthenticated state · token ·</tspan><tspan x="394.0" dy="18">tokenExpiration</tspan></text>
+<text x="724.0" y="190.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="724.0" dy="0">Login.jsx · SignUp.jsx</tspan></text>
+<text x="724.0" y="209.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="724.0" dy="0">email / password forms</tspan></text>
+<text x="1054.0" y="190.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1054.0" dy="0">auService.js</tspan></text>
+<text x="1054.0" y="209.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1054.0" dy="0">axios → http://localhost:5000/api/au</tspan></text>
+<text x="1384.0" y="170.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1384.0" dy="0">Express router (au.js)</tspan></text>
+<text x="1384.0" y="189.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1384.0" dy="0">/register · /login · /me · bcryptjs ·</tspan><tspan x="1384.0" dy="18">jsonwebtoken</tspan></text>
+<text x="1714.0" y="170.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1714.0" dy="0">JWT middleware</tspan></text>
+<text x="1714.0" y="189.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1714.0" dy="0">autoken.js — used by GET /me only</tspan></text>
+<text x="2044.0" y="185.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="2044.0" dy="0">MongoDB · User</tspan></text>
+<text x="2044.0" y="204.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="2044.0" dy="0">email (unique), password hash</tspan></text>
+<circle cx="76" cy="320" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="324.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">1</text>
+<rect x="921.9" y="294.2" width="186.3" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1015.0" y="309.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1015.0" dy="0">register({ email, password })</tspan></text>
+<circle cx="76" cy="356" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="360.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">2</text>
+<rect x="1272.8" y="330.2" width="144.3" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1345.0" y="345.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1345.0" dy="0">POST /api/au/register</tspan></text>
+<circle cx="76" cy="392" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="396.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">3</text>
+<rect x="1763.5" y="366.2" width="153.0" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1840.0" y="381.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1840.0" dy="0">User.findOne({ email })</tspan></text>
+<circle cx="76" cy="428" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="432.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">4</text>
+<rect x="1706.4" y="402.2" width="267.2" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1840.0" y="417.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1840.0" dy="0">existing user → 400 "User already exists"</tspan></text>
+<circle cx="76" cy="464" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="468.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">5</text>
+<rect x="1570.0" y="456.2" width="175.8" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1657.9" y="471.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1657.9" dy="0">bcrypt.hash(password, 10)</tspan></text>
+<circle cx="76" cy="510" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="514.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">6</text>
+<rect x="1735.6" y="484.2" width="208.8" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1840.0" y="499.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1840.0" dy="0">new User({ email, hash }).save()</tspan></text>
+<circle cx="76" cy="546" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="550.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">7</text>
+<rect x="1206.8" y="520.2" width="276.3" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1345.0" y="535.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1345.0" dy="0">201 { msg: "User registered successfully" }</tspan></text>
+<circle cx="76" cy="582" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="586.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">8</text>
+<rect x="543.6" y="556.2" width="282.8" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="685.0" y="571.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="685.0" dy="0">authenticate() — sets isAuthenticated = true</tspan></text>
+<circle cx="76" cy="692" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="696.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">9</text>
+<rect x="930.4" y="666.2" width="169.1" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1015.0" y="681.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1015.0" dy="0">login({ email, password })</tspan></text>
+<circle cx="76" cy="728" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="732.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">10</text>
+<rect x="1281.4" y="702.2" width="127.1" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1345.0" y="717.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1345.0" dy="0">POST /api/au/login</tspan></text>
+<circle cx="76" cy="764" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="768.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">11</text>
+<rect x="1763.5" y="738.2" width="153.0" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1840.0" y="753.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1840.0" dy="0">User.findOne({ email })</tspan></text>
+<circle cx="76" cy="800" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="804.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">12</text>
+<rect x="1570.0" y="792.2" width="468.6" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1804.3" y="807.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1804.3" dy="0">bcrypt.compare(password, hash) — mismatch → 400 "Invalid Credentials"</tspan></text>
+<circle cx="76" cy="846" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="850.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">13</text>
+<rect x="1570.0" y="838.2" width="302.7" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1721.3" y="853.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1721.3" dy="0">jwt.sign({ userId }, signing secret, expiresIn 1 h)</tspan></text>
+<circle cx="76" cy="892" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="896.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">14</text>
+<rect x="1299.0" y="866.2" width="92.1" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1345.0" y="881.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1345.0" dy="0">200 { token }</tspan></text>
+<circle cx="76" cy="928" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="932.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">15</text>
+<rect x="572.7" y="902.2" width="224.5" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="685.0" y="917.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="685.0" dy="0">localStorage.setItem('token', JWT)</tspan></text>
+<circle cx="76" cy="964" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="968.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">16</text>
+<rect x="485.0" y="938.2" width="400.0" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="685.0" y="953.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="685.0" dy="0">authenticate() overwrites 'token' with a fixed placeholder string</tspan></text>
+<circle cx="76" cy="1100" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="1104.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">17</text>
+<rect x="268.9" y="1074.2" width="172.2" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="355.0" y="1089.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="355.0" dy="0">useAuth().isAuthenticated</tspan></text>
+<circle cx="76" cy="1136" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="1140.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">18</text>
+<rect x="193.3" y="1110.2" width="323.5" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="355.0" y="1125.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="355.0" dy="0">false → Navigate("/login") · true → render the page</tspan></text>
+<circle cx="76" cy="1172" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="1176.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">19</text>
+<rect x="580.0" y="1164.2" width="680.9" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="920.5" y="1179.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="920.5" dy="0">on page load: token + tokenExpiration present and unexpired → authenticated; token content is never verified</tspan></text>
+<circle cx="76" cy="1218" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="1222.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">20</text>
+<rect x="165.3" y="1192.2" width="379.4" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="355.0" y="1207.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="355.0" dy="0">Navbar logout(): removes both keys, isAuthenticated = false</tspan></text>
+<circle cx="76" cy="1364" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="1368.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">21</text>
+<rect x="1215.9" y="1338.2" width="258.3" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1345.0" y="1353.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1345.0" dy="0">GET /api/au/me  +  Authorization header</tspan></text>
+<circle cx="76" cy="1400" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="1404.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">22</text>
+<rect x="1616.6" y="1374.2" width="116.8" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1675.0" y="1389.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1675.0" dy="0">au(req, res, next)</tspan></text>
+<circle cx="76" cy="1436" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="1440.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">23</text>
+<rect x="1900.0" y="1428.2" width="427.8" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="2113.9" y="1443.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="2113.9" dy="0">jwt.verify(header value as token) → req.user = userId · failure → 401</tspan></text>
+<circle cx="76" cy="1482" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="1486.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">24</text>
+<rect x="1650.9" y="1456.2" width="48.1" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1675.0" y="1471.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1675.0" dy="0">next()</tspan></text>
+<circle cx="76" cy="1518" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="1522.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">25</text>
+<rect x="1700.1" y="1492.2" width="279.7" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1840.0" y="1507.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1840.0" dy="0">User.findById(req.user).select('-password')</tspan></text>
+<circle cx="76" cy="1554" r="11" fill="#0B1020" stroke="#A8B3C7" stroke-width="1.2"/>
+<text x="76.0" y="1558.4" font-size="12" font-weight="700" fill="#F1F5F9" text-anchor="middle">26</text>
+<rect x="1243.9" y="1528.2" width="202.3" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#2A3A55" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1345.0" y="1543.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1345.0" dy="0">200 user document (_id, email)</tspan></text></g>
+<g id="layer-7-annotations"><text x="48.0" y="62.0" font-size="34" font-weight="700" fill="#F1F5F9" text-anchor="start">Authentication and User Access Architecture</text>
+<text x="48.0" y="94.0" font-size="16" font-weight="400" fill="#A8B3C7" text-anchor="start">Registration, login, JWT issuance, client-side session state and route guards, and the JWT-protected /me endpoint — as implemented</text>
+<line x1="48" y1="114" x2="2352" y2="114" stroke="#2A3A55" stroke-width="1"/>
+<text x="1150.0" y="604.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">sign-up grants the client-side flag immediately; no login or token is involved</text>
+<text x="1150.0" y="986.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">the issued JWT is replaced; tokenExpiration = now + 7 days (the JWT itself expires after 1 h)</text>
+<text x="1150.0" y="1240.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">no Authorization header is attached to any later request</text>
+<text x="1110.0" y="1576.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">the header value is used as the token directly; a "Bearer " prefix is not parsed</text>
+<g id="note-Authenticati">
+<rect x="48.0" y="1650.0" width="760.0" height="100.0" rx="10" fill="#4DA3FF" fill-opacity="0.07"/>
+<rect x="48.0" y="1650.0" width="760.0" height="100.0" rx="10" fill="none" stroke="#4DA3FF" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="62.0" y="1676.0" font-size="14" font-weight="700" fill="#4DA3FF" text-anchor="start">Authentication vs authorization</text>
+<text x="62.0" y="1696.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="62.0" dy="0">Authentication: credentials are verified server-side only at login (bcrypt compare) and a JWT is issued.</tspan><tspan x="62.0" dy="18">Authorization: no roles, permissions or role-based access control exist. Route guards are client-side flags; the</tspan><tspan x="62.0" dy="18">Python REST routes and the Socket.IO stream require no token.</tspan></text>
+</g>
+<g id="note-Verified-obs">
+<rect x="830.0" y="1650.0" width="760.0" height="100.0" rx="10" fill="#FBBF24" fill-opacity="0.07"/>
+<rect x="830.0" y="1650.0" width="760.0" height="100.0" rx="10" fill="none" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="844.0" y="1676.0" font-size="14" font-weight="700" fill="#FBBF24" text-anchor="start">Verified observations</text>
+<text x="844.0" y="1696.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="844.0" dy="0">The JWT signing secret is a literal in two source files, not an environment variable.</tspan><tspan x="844.0" dy="18">Express requires ./routes/au.js while the file sits in middlewares/routes, so the server does not start as committed.</tspan><tspan x="844.0" dy="18">User schema holds only email and password; there is no profile or role field.</tspan></text>
+</g></g>
+<g id="layer-8-legend"><g id="legend">
+<rect x="1612.0" y="1650.0" width="740.0" height="182.0" rx="10" fill="#121B2F" fill-opacity="0.95" stroke="#2A3A55" stroke-width="1.2"/>
+<text x="1628.0" y="1677.0" font-size="14" font-weight="700" fill="#F1F5F9" text-anchor="start">Legend</text>
+<line x1="1628.0" y1="1700" x2="1678.0" y2="1700" stroke="#4DA3FF" stroke-width="2.4"/>
+<path d="M1672.0,1695 L1680.0,1700 L1672.0,1705 Z" fill="#4DA3FF"/>
+<text x="1692.0" y="1704.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Server-side call / data</text>
+<line x1="1628.0" y1="1726" x2="1678.0" y2="1726" stroke="#4DA3FF" stroke-width="2.4" stroke-dasharray="12 5"/>
+<path d="M1672.0,1721 L1680.0,1726 L1672.0,1731 Z" fill="#4DA3FF"/>
+<text x="1692.0" y="1730.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">HTTP request / response</text>
+<line x1="1628.0" y1="1752" x2="1678.0" y2="1752" stroke="#4DA3FF" stroke-width="2.4" stroke-dasharray="10 3 2 3"/>
+<path d="M1672.0,1747 L1680.0,1752 L1672.0,1757 Z" fill="#4DA3FF"/>
+<text x="1692.0" y="1756.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Authentication / token / session state</text>
+<rect x="1628.0" y="1769" width="50" height="16" rx="4" fill="#FBBF24" fill-opacity=".22" stroke="#FBBF24" stroke-width="1.4"/>
+<text x="1692.0" y="1782.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Orange = client-side behaviour to note</text>
+<rect x="1628.0" y="1795" width="50" height="16" rx="4" fill="#4ADE80" fill-opacity=".22" stroke="#4ADE80" stroke-width="1.4"/>
+<text x="1692.0" y="1808.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Green = MongoDB persistence</text>
+</g></g>
+<g id="layer-9-footer-metadata"><text x="48.0" y="1864.0" font-size="12" font-weight="400" fill="#A8B3C7" text-anchor="start" opacity="0.85">IDS Architecture Documentation  ·  source: anupamkr1708/Intrusion-Detection-System @ 2a83b56 (2026-06-02)  ·  derived from a source-code audit of the repository</text>
+<text x="2352.0" y="1864.0" font-size="12" font-weight="400" fill="#A8B3C7" text-anchor="end" opacity="0.85">Diagram 5 of 7  ·  ids-authentication-security-architecture</text></g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxY2VmODAxZC1mNmE3LTQ5NDktOGFiMC1jMGRkNzY1N2U5ODMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMJtNWYQZZPSKAT4ixYMzr0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowMzU5YzhiNy1iZmY3LTQ1N2UtOTNlNy1iNmJkZWQzMDhiYzlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoZjw031V4Qu44kksOUb8mmgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggmJYraI8brF+oUI3H/kGjpKmXaOSEFDJNDYqX4shVG5KkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaD+XDkG8VktBxmPvAkG05xAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIJCUdZnShvVu86tGTUWKflilxJD0FquZ4PrHh9/dF9QGZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GX6LZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjFjZWY4MDFkLWY2YTctNDk0OS04YWIwLWMwZGQ3NjU3ZTk4My9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjA4NzZhNzllLWNjM2QtNDI0Yi04NzEwLTRjNzg1NDljYjZhNHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCYlitojxusX6hQjcf+QaOkqZdo5IQUMk0NipfiyFUbkqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggknwiCAHf2My4CXUjX3AugRKn8d+xl+79vyuJ+L0ukLeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg44WjGIShTWX6A3m4RqpJUqGF3IPbIW0IGjiVr3henCN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKfrDSg9ggCXZUcl6KNwB80ysnWQDqIG/3vltj8a7QFsJ/uJp3F5UFdsDtQUfqhoECXROuiaKNbQhpgmvQACGdg=</c2pa:manifest></metadata></svg>

@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1550" width="2400" height="1550" font-family="Inter, 'IBM Plex Sans', Manrope, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+<title id="t">Backend and Service Communication Architecture</title><desc id="d">Two independent services — Node.js/Express (auth, port 5000) and Python Flask-SocketIO (detection, port 3000) — joined only by a spawned process; the browser talks to both</desc>
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40,0 H0 V40" fill="none" stroke="#A8B3C7" stroke-opacity="0.07" stroke-width="1"/></pattern><marker id="ah-gray" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#8AA0C0"/></marker><marker id="ah-blue" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#4DA3FF"/></marker><marker id="ah-blue-s" viewBox="0 0 10 10" refX="1.4" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 L7.4,5 Z" fill="#4DA3FF"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#4ADE80"/></marker><marker id="ah-green-s" viewBox="0 0 10 10" refX="1.4" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 L7.4,5 Z" fill="#4ADE80"/></marker><marker id="ah-cyan" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#38D9E6"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0.5,1 L9.5,5 L0.5,9 L2.6,5 Z" fill="#A78BFA"/></marker><marker id="ah-cyan-s" viewBox="0 0 10 10" refX="1.4" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 L7.4,5 Z" fill="#38D9E6"/></marker></defs>
+<g id="layer-1-background"><rect width="2400" height="1550" fill="#0B1020"/></g>
+<g id="layer-2-grid"><rect width="2400" height="1550" fill="url(#grid)"/></g>
+<g id="layer-3-architecture-zones"><g id="zone-browser">
+<rect x="48.0" y="136.0" width="512.0" height="1190.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#4DA3FF" stroke-width="1.6"/>
+<rect x="48.0" y="136.0" width="512.0" height="40.0" rx="16" fill="#4DA3FF" fill-opacity="0.1"/>
+<text x="66.0" y="163.0" font-size="18" font-weight="600" fill="#4DA3FF" text-anchor="start">BROWSER</text>
+<text x="172.0" y="163.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">React 18 + Vite</text>
+</g>
+<g id="zone-ext">
+<rect x="48.0" y="1356.0" width="512.0" height="130.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#8AA0C0" stroke-width="1.6"/>
+<rect x="48.0" y="1356.0" width="512.0" height="40.0" rx="16" fill="#8AA0C0" fill-opacity="0.1"/>
+<text x="66.0" y="1383.0" font-size="18" font-weight="600" fill="#8AA0C0" text-anchor="start">EXTERNAL SERVICES</text>
+<text x="271.8" y="1383.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">called by the browser only</text>
+</g>
+<g id="zone-node">
+<rect x="640.0" y="136.0" width="1260.0" height="504.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#4DA3FF" stroke-width="1.6"/>
+<rect x="640.0" y="136.0" width="1260.0" height="40.0" rx="16" fill="#4DA3FF" fill-opacity="0.1"/>
+<text x="658.0" y="163.0" font-size="18" font-weight="600" fill="#4DA3FF" text-anchor="start">NODE.JS RUNTIME</text>
+<text x="843.0" y="163.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">server/server.js · Express 4 · PORT env, default 5000</text>
+</g>
+<g id="zone-py">
+<rect x="640.0" y="680.0" width="1260.0" height="706.0" rx="16" fill="#121B2F" fill-opacity="0.55" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="640.0" y="680.0" width="1260.0" height="40.0" rx="16" fill="#38D9E6" fill-opacity="0.1"/>
+<text x="658.0" y="707.0" font-size="18" font-weight="600" fill="#38D9E6" text-anchor="start">PYTHON DETECTION SERVICE</text>
+<text x="945.8" y="707.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start">server/logic/main.py · Flask + Flask-SocketIO · port 3000</text>
+</g></g>
+<g id="layer-4-component-shapes"><g id="node-b1">
+<rect x="70.0" y="200.0" width="468.0" height="124.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.8"/>
+<path d="M70,222 V210 Q70,200 80,200 H528 Q538,200 538,210 V222 Z" fill="#4DA3FF" fill-opacity="0.18"/>
+<circle cx="84" cy="211" r="3.2" fill="#4DA3FF" fill-opacity="0.9"/>
+<circle cx="97" cy="211" r="3.2" fill="#4DA3FF" fill-opacity="0.65"/>
+<circle cx="110" cy="211" r="3.2" fill="#4DA3FF" fill-opacity="0.4"/>
+</g>
+<g id="node-shell">
+<rect x="70.0" y="380.0" width="468.0" height="124.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.8"/>
+<path d="M70,402 V390 Q70,380 80,380 H528 Q538,380 538,390 V402 Z" fill="#4DA3FF" fill-opacity="0.18"/>
+<circle cx="84" cy="391" r="3.2" fill="#4DA3FF" fill-opacity="0.9"/>
+<circle cx="97" cy="391" r="3.2" fill="#4DA3FF" fill-opacity="0.65"/>
+<circle cx="110" cy="391" r="3.2" fill="#4DA3FF" fill-opacity="0.4"/>
+</g>
+<g id="node-b2">
+<rect x="70.0" y="850.0" width="468.0" height="130.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.8"/>
+<path d="M70,872 V860 Q70,850 80,850 H528 Q538,850 538,860 V872 Z" fill="#4DA3FF" fill-opacity="0.18"/>
+<circle cx="84" cy="861" r="3.2" fill="#4DA3FF" fill-opacity="0.9"/>
+<circle cx="97" cy="861" r="3.2" fill="#4DA3FF" fill-opacity="0.65"/>
+<circle cx="110" cy="861" r="3.2" fill="#4DA3FF" fill-opacity="0.4"/>
+</g>
+<g id="node-b3">
+<rect x="70.0" y="1040.0" width="468.0" height="130.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.8"/>
+<path d="M70,1062 V1050 Q70,1040 80,1040 H528 Q538,1040 538,1050 V1062 Z" fill="#4DA3FF" fill-opacity="0.18"/>
+<circle cx="84" cy="1051" r="3.2" fill="#4DA3FF" fill-opacity="0.9"/>
+<circle cx="97" cy="1051" r="3.2" fill="#4DA3FF" fill-opacity="0.65"/>
+<circle cx="110" cy="1051" r="3.2" fill="#4DA3FF" fill-opacity="0.4"/>
+</g>
+<g id="node-b4">
+<rect x="70.0" y="1190.0" width="468.0" height="108.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.8"/>
+<path d="M70,1212 V1200 Q70,1190 80,1190 H528 Q538,1190 538,1200 V1212 Z" fill="#4DA3FF" fill-opacity="0.18"/>
+<circle cx="84" cy="1201" r="3.2" fill="#4DA3FF" fill-opacity="0.9"/>
+<circle cx="97" cy="1201" r="3.2" fill="#4DA3FF" fill-opacity="0.65"/>
+<circle cx="110" cy="1201" r="3.2" fill="#4DA3FF" fill-opacity="0.4"/>
+</g>
+<g id="node-ext">
+<rect x="70.0" y="1400.0" width="468.0" height="70.0" rx="8" fill="#121B2F" stroke="#2A3A55" stroke-width="1.2"/>
+</g>
+<g id="node-exp">
+<rect x="670.0" y="200.0" width="300.0" height="130.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.6"/>
+<rect x="670.0" y="208.0" width="4.0" height="114.0" rx="2" fill="#4DA3FF"/>
+</g>
+<g id="node-rt">
+<rect x="1060.0" y="200.0" width="330.0" height="130.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.6"/>
+<rect x="1060.0" y="208.0" width="4.0" height="114.0" rx="2" fill="#4DA3FF"/>
+</g>
+<g id="node-mw">
+<rect x="1480.0" y="200.0" width="330.0" height="130.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.6"/>
+<rect x="1480.0" y="208.0" width="4.0" height="114.0" rx="2" fill="#4DA3FF"/>
+</g>
+<g id="node-sp">
+<rect x="670.0" y="440.0" width="300.0" height="110.0" rx="10" fill="#18243A" stroke="#8AA0C0" stroke-width="1.6"/>
+<rect x="670.0" y="448.0" width="4.0" height="94.0" rx="2" fill="#8AA0C0"/>
+</g>
+<g id="node-um">
+<rect x="1060.0" y="440.0" width="330.0" height="110.0" rx="10" fill="#18243A" stroke="#4ADE80" stroke-width="1.6"/>
+<rect x="1060.0" y="448.0" width="4.0" height="94.0" rx="2" fill="#4ADE80"/>
+</g>
+<g id="node-mongo">
+<path d="M2010,411 V519 A160.0,11 0 0 0 2330,519 V411" fill="#18243A" stroke="#4ADE80" stroke-width="1.8"/>
+<ellipse cx="2170.0" cy="411" rx="160.0" ry="11" fill="#121B2F" stroke="#4ADE80" stroke-width="1.8"/>
+</g>
+<g id="node-ent">
+<rect x="670.0" y="730.0" width="1160.0" height="80.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="670.0" y="738.0" width="4.0" height="64.0" rx="2" fill="#38D9E6"/>
+</g>
+<g id="node-sock">
+<rect x="670.0" y="850.0" width="330.0" height="150.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="670.0" y="858.0" width="4.0" height="134.0" rx="2" fill="#38D9E6"/>
+</g>
+<g id="node-det">
+<polygon points="1096,850 1394,850 1410,925.0 1394,1000 1096,1000 1080,925.0" fill="#18243A" stroke="#38D9E6" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g id="node-cap">
+<polygon points="1506,850 1804,850 1820,925.0 1804,1000 1506,1000 1490,925.0" fill="#18243A" stroke="#38D9E6" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g id="node-rest">
+<rect x="670.0" y="1050.0" width="330.0" height="130.0" rx="10" fill="#18243A" stroke="#4DA3FF" stroke-width="1.6"/>
+<rect x="670.0" y="1058.0" width="4.0" height="114.0" rx="2" fill="#4DA3FF"/>
+</g>
+<g id="node-state">
+<rect x="1080.0" y="1050.0" width="330.0" height="130.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.6"/>
+<rect x="1080.0" y="1058.0" width="4.0" height="114.0" rx="2" fill="#38D9E6"/>
+</g>
+<g id="node-ml">
+<rect x="675.0" y="1225.0" width="330.0" height="120.0" rx="12" fill="#121B2F" fill-opacity="0.9" stroke="#A78BFA" stroke-width="1.2"/>
+<rect x="670.0" y="1230.0" width="330.0" height="120.0" rx="12" fill="#18243A" stroke="#A78BFA" stroke-width="2"/>
+<line x1="967" y1="1246" x2="985" y2="1252" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="967" y1="1258" x2="985" y2="1252" stroke="#A78BFA" stroke-width="1.2"/>
+<line x1="985" y1="1252" x2="967" y2="1258" stroke="#A78BFA" stroke-width="1.2"/>
+<circle cx="967" cy="1246" r="3.4" fill="#A78BFA"/>
+<circle cx="967" cy="1258" r="3.4" fill="#A78BFA"/>
+<circle cx="985" cy="1252" r="3.4" fill="#A78BFA"/>
+</g>
+<g id="node-ld">
+<rect x="1080.0" y="1230.0" width="330.0" height="120.0" rx="10" fill="#18243A" stroke="#A78BFA" stroke-width="1.6"/>
+<rect x="1080.0" y="1238.0" width="4.0" height="104.0" rx="2" fill="#A78BFA"/>
+</g>
+<g id="node-nic">
+<rect x="2000.0" y="850.0" width="352.0" height="100.0" rx="10" fill="#18243A" stroke="#38D9E6" stroke-width="1.8"/>
+<rect x="2274.0" y="862.0" width="9.0" height="14.0" rx="2" fill="#38D9E6" fill-opacity="0.85"/>
+<rect x="2289.0" y="862.0" width="9.0" height="14.0" rx="2" fill="#38D9E6" fill-opacity="0.85"/>
+<rect x="2304.0" y="862.0" width="9.0" height="14.0" rx="2" fill="#38D9E6" fill-opacity="0.85"/>
+<rect x="2319.0" y="862.0" width="9.0" height="14.0" rx="2" fill="#38D9E6" fill-opacity="0.85"/>
+<rect x="2270" y="859" width="64" height="20" rx="4" fill="none" stroke="#38D9E6" stroke-width="1.2"/>
+</g>
+<g id="node-docs">
+<path d="M2008,1200 H2334 L2352,1218 V1342 Q2352,1350 2344,1350 H2008 Q2000,1350 2000,1342 V1208 Q2000,1200 2008,1200 Z" fill="#18243A" stroke="#A78BFA" stroke-width="1.6"/>
+<path d="M2334,1200 V1218 H2352" fill="none" stroke="#A78BFA" stroke-width="1.4"/>
+</g></g>
+<g id="layer-5-connectors"><path d="M304.0,380.0 L304.0,324.0" fill="none" stroke="#8AA0C0" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="3 4" marker-end="url(#ah-gray)"/>
+<path d="M304.0,1298.0 L304.0,1400.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#ah-blue)"/>
+<path d="M538.0,262.0 L670.0,265.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#ah-blue)" marker-start="url(#ah-blue-s)"/>
+<path d="M970.0,265.0 L1060.0,265.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-blue)"/>
+<path d="M1390.0,265.0 L1480.0,265.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="10 3 2 3" marker-end="url(#ah-blue)"/>
+<path d="M1159.0,330.0 L1159.0,440.0" fill="none" stroke="#4ADE80" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-green)"/>
+<path d="M1546.0,330.0 L1546.0,400.0 L1324.0,400.0 L1324.0,440.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="10 3 2 3" marker-end="url(#ah-blue)"/>
+<path d="M1390.0,495.0 L2010.0,465.0" fill="none" stroke="#4ADE80" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-green)" marker-start="url(#ah-green-s)"/>
+<path d="M820.0,330.0 L820.0,440.0" fill="none" stroke="#8AA0C0" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="3 4" marker-end="url(#ah-gray)"/>
+<path d="M1490.0,925.0 L1410.0,925.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M1080.0,925.0 L1000.0,925.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M1245.0,1000.0 L1245.0,1050.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M1080.0,1115.0 L1000.0,1115.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M835.0,1180.0 L835.0,1230.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-purple)"/>
+<path d="M1080.0,1290.0 L1000.0,1290.0" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="2 4" marker-end="url(#ah-purple)"/>
+<path d="M752.5,850.0 L752.5,832.0 L1655.0,832.0 L1655.0,850.0" fill="none" stroke="#8AA0C0" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="3 4" marker-end="url(#ah-gray)"/>
+<path d="M820.0,550.0 L820.0,730.0" fill="none" stroke="#8AA0C0" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="3 4" marker-end="url(#ah-gray)"/>
+<path d="M538.0,915.0 L670.0,925.0" fill="none" stroke="#38D9E6" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 6" marker-end="url(#ah-cyan)" marker-start="url(#ah-cyan-s)"/>
+<path d="M538.0,1105.0 L670.0,1115.0" fill="none" stroke="#4DA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#ah-blue)" marker-start="url(#ah-blue-s)"/>
+<path d="M2000.0,900.0 L1820.0,925.0" fill="none" stroke="#38D9E6" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M2000.0,1275.0 L1410.0,1290.0" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="2 4" marker-end="url(#ah-purple)"/></g>
+<g id="layer-6-component-and-connector-labels"><text x="84.0" y="248.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="84.0" dy="0">auService.js</tspan></text>
+<text x="84.0" y="267.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">axios.post register / login</tspan><tspan x="84.0" dy="18">API_URL = http://localhost:5000/api/au</tspan></text>
+<text x="84.0" y="428.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="84.0" dy="0">App shell</tspan></text>
+<text x="84.0" y="447.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">App.jsx · React Router · AuthContext</tspan><tspan x="84.0" dy="18">isAuthenticated flag + localStorage entries</tspan></text>
+<rect x="256.6" y="329.2" width="94.8" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A8B3C7" stroke-opacity="0.55" stroke-width="1"/>
+<text x="304.0" y="344.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="304.0" dy="0">login / signup</tspan></text>
+<text x="84.0" y="898.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="84.0" dy="0">ChartComponent.jsx</tspan></text>
+<text x="84.0" y="917.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">socket.io-client io.connect('http://localhost:3000/test')</tspan><tspan x="84.0" dy="18">listens for 'newresult'</tspan></text>
+<text x="84.0" y="1088.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="84.0" dy="0">Detail.jsx</tspan></text>
+<text x="84.0" y="1107.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">fetch GET http://localhost:3000/api/flow-detail?flow_id=…</tspan><tspan x="84.0" dy="18">renders Plotly charts from the JSON</tspan></text>
+<text x="84.0" y="1238.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="84.0" dy="0">Navbar.jsx</tspan></text>
+<text x="84.0" y="1257.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">fetch https://ipinfo.io/json</tspan><tspan x="84.0" dy="18">fetch https://restcountries.com/v3.1/alpha/…</tspan></text>
+<text x="84.0" y="1428.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="84.0" dy="0">ipinfo.io · restcountries.com</tspan></text>
+<text x="84.0" y="1447.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">viewer's own IP and country flag</tspan></text>
+<rect x="276.6" y="1335.2" width="54.8" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#4DA3FF" stroke-opacity="0.55" stroke-width="1"/>
+<text x="304.0" y="1350.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="304.0" dy="0">HTTPS</tspan></text>
+<text x="684.0" y="228.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="684.0" dy="0">Express application</tspan></text>
+<text x="684.0" y="247.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="684.0" dy="0">cors() · express.json()</tspan><tspan x="684.0" dy="18">mongoose.connect(MONGO_URI)</tspan><tspan x="684.0" dy="18">mounts /api/au</tspan></text>
+<text x="1074.0" y="228.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1074.0" dy="0">Auth router /api/au</tspan></text>
+<text x="1074.0" y="247.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1074.0" dy="0">POST /register — bcryptjs hash, save</tspan><tspan x="1074.0" dy="18">POST /login — compare, jwt.sign, 1 h</tspan><tspan x="1074.0" dy="18">GET /me — JWT protected</tspan></text>
+<text x="1494.0" y="228.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1494.0" dy="0">JWT middleware</tspan></text>
+<text x="1494.0" y="247.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1494.0" dy="0">autoken.js</tspan><tspan x="1494.0" dy="18">reads the Authorization header</tspan><tspan x="1494.0" dy="18">jwt.verify → req.user</tspan></text>
+<text x="684.0" y="468.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="684.0" dy="0">Python process spawn</tspan></text>
+<text x="684.0" y="487.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="684.0" dy="0">child_process.spawn('python',</tspan><tspan x="684.0" dy="18">['./logic/main.py'])</tspan><tspan x="684.0" dy="18">stdout / stderr logged by Node</tspan></text>
+<text x="1074.0" y="468.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1074.0" dy="0">User model</tspan></text>
+<text x="1074.0" y="487.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1074.0" dy="0">mongoose schema: email (unique), password</tspan><tspan x="1074.0" dy="18">(hash)</tspan></text>
+<text x="2024.0" y="443.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="2024.0" dy="0">MongoDB</tspan></text>
+<text x="2024.0" y="462.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="2024.0" dy="0">users collection only</tspan><tspan x="2024.0" dy="18">MONGO_URI from .env</tspan></text>
+<rect x="548.0" y="246.5" width="103.9" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#4DA3FF" stroke-opacity="0.55" stroke-width="1"/>
+<text x="600.0" y="262.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="600.0" dy="0">REST</tspan><tspan x="600.0" dy="15.5">POST /api/au/*</tspan></text>
+<rect x="990.6" y="254.2" width="48.9" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#4DA3FF" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1015.0" y="269.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1015.0" dy="0">router</tspan></text>
+<rect x="1402.6" y="254.2" width="64.7" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#4DA3FF" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1435.0" y="269.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1435.0" dy="0">GET /me</tspan></text>
+<rect x="1124.5" y="366.5" width="69.0" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#4ADE80" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1159.0" y="382.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1159.0" dy="0">findOne /</tspan><tspan x="1159.0" dy="15.5">save</tspan></text>
+<rect x="1438.5" y="389.2" width="63.0" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#4DA3FF" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1470.0" y="404.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1470.0" dy="0">findById</tspan></text>
+<rect x="1661.7" y="484.2" width="76.7" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#4ADE80" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1700.0" y="499.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1700.0" dy="0">mongoose</tspan></text>
+<rect x="767.0" y="384.2" width="106.1" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A8B3C7" stroke-opacity="0.55" stroke-width="1"/>
+<text x="820.0" y="399.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="820.0" dy="0">on module load</tspan></text>
+<text x="684.0" y="758.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="684.0" dy="0">Process entry — main.py</tspan></text>
+<text x="684.0" y="777.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="684.0" dy="0">Flask(__name__) · CORS(app) · socketio.run(app, host 0.0.0.0, port 3000) · debug mode on · started by the Node spawn (cwd = server/)</tspan></text>
+<text x="684.0" y="878.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="684.0" dy="0">Flask-SocketIO server</tspan></text>
+<text x="684.0" y="897.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="684.0" dy="0">namespace /test</tspan><tspan x="684.0" dy="18">connect → starts capture task</tspan><tspan x="684.0" dy="18">emit('newresult', {result, ips})</tspan><tspan x="684.0" dy="18">cors_allowed_origins = *</tspan></text>
+<text x="1110.0" y="878.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1110.0" dy="0">Detection logic</tspan></text>
+<text x="1110.0" y="897.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1110.0" dy="0">PacketInfo → Flow → FlowFeatures</tspan><tspan x="1110.0" dy="18">classify(): Random Forest, risk, flow_df</tspan><tspan x="1110.0" dy="18">append, emit</tspan></text>
+<text x="1520.0" y="878.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1520.0" dy="0">Scapy capture task</tspan></text>
+<text x="1520.0" y="897.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1520.0" dy="0">sniff(prn=newPacket)</tspan><tspan x="1520.0" dy="18">Socket.IO background task</tspan></text>
+<text x="684.0" y="1078.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="684.0" dy="0">REST routes (Flask)</tspan></text>
+<text x="684.0" y="1097.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="684.0" dy="0">GET /api/flow-detail?flow_id=</tspan><tspan x="684.0" dy="18">POST /api/submit-features</tspan><tspan x="684.0" dy="18">no authentication, open CORS</tspan></text>
+<text x="1094.0" y="1078.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1094.0" dy="0">In-memory state</tspan></text>
+<text x="1094.0" y="1097.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1094.0" dy="0">current_flows{} · flow_df DataFrame ·</tspan><tspan x="1094.0" dy="18">src_ip_dict</tspan><tspan x="1094.0" dy="18">never persisted; flow_df grows while running</tspan></text>
+<text x="684.0" y="1258.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="684.0" dy="0">Loaded ML objects</tspan></text>
+<text x="684.0" y="1277.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="684.0" dy="0">classifier · ae_model · ae_scaler · explainer</tspan><tspan x="684.0" dy="18">used by classify() and the REST routes</tspan></text>
+<text x="1094.0" y="1258.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="1094.0" dy="0">Model loading</tspan></text>
+<text x="1094.0" y="1277.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="1094.0" dy="0">at import: joblib.load, keras.load_model,</tspan><tspan x="1094.0" dy="18">dill.load</tspan><tspan x="1094.0" dy="18">relative ./ML/ paths</tspan></text>
+<rect x="1421.5" y="906.5" width="57.0" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1450.0" y="922.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1450.0" dy="0">packet</tspan><tspan x="1450.0" dy="15.5">objects</tspan></text>
+<rect x="1003.9" y="906.5" width="72.3" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1040.0" y="922.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1040.0" dy="0">newresult</tspan><tspan x="1040.0" dy="15.5">payload</tspan></text>
+<rect x="1202.7" y="1015.2" width="84.5" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1245.0" y="1030.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1245.0" dy="0">append row</tspan></text>
+<rect x="1007.1" y="1104.2" width="65.8" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1040.0" y="1119.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1040.0" dy="0">read row</tspan></text>
+<rect x="773.3" y="1189.2" width="123.5" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1"/>
+<text x="835.0" y="1204.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="835.0" dy="0">predict · LIME · AE</tspan></text>
+<rect x="1011.5" y="1279.2" width="57.0" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1040.0" y="1294.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1040.0" dy="0">objects</tspan></text>
+<rect x="1137.4" y="821.2" width="215.2" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A8B3C7" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1245.0" y="836.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1245.0" dy="0">first client connect starts capture</tspan></text>
+<rect x="793.7" y="649.2" width="52.5" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A8B3C7" stroke-opacity="0.55" stroke-width="1"/>
+<text x="820.0" y="664.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="820.0" dy="0">spawn</tspan></text>
+<rect x="548.7" y="886.5" width="102.5" height="37.0" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="600.0" y="902.0" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="600.0" dy="0">Socket.IO /test</tspan><tspan x="600.0" dy="15.5">'newresult'</tspan></text>
+<rect x="555.9" y="1104.2" width="88.2" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#4DA3FF" stroke-opacity="0.55" stroke-width="1"/>
+<text x="600.0" y="1119.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="600.0" dy="0">GET + JSON</tspan></text>
+<text x="2014.0" y="878.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="2014.0" dy="0">Network interface</tspan></text>
+<text x="2014.0" y="897.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="2014.0" dy="0">Scapy default interface</tspan></text>
+<rect x="1902.8" y="889.2" width="86.5" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#38D9E6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1946.0" y="904.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1946.0" dy="0">raw packets</tspan></text>
+<text x="2014.0" y="1228.0" font-size="16" font-weight="700" fill="#F1F5F9" text-anchor="start"><tspan x="2014.0" dy="0">server/ML/</tspan></text>
+<text x="2014.0" y="1247.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="2014.0" dy="0">model.pkl</tspan><tspan x="2014.0" dy="18">autoencoder_39ft.hdf5</tspan><tspan x="2014.0" dy="18">preprocess_pipeline_AE_39ft.save</tspan><tspan x="2014.0" dy="18">explainer</tspan></text>
+<rect x="1657.5" y="1279.2" width="84.9" height="21.5" rx="5" fill="#0B1020" fill-opacity="0.96" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1700.0" y="1294.8" font-size="12.5" font-weight="500" fill="#F1F5F9" text-anchor="middle"><tspan x="1700.0" dy="0">artifact files</tspan></text></g>
+<g id="layer-7-annotations"><text x="48.0" y="62.0" font-size="34" font-weight="700" fill="#F1F5F9" text-anchor="start">Backend and Service Communication Architecture</text>
+<text x="48.0" y="94.0" font-size="16" font-weight="400" fill="#A8B3C7" text-anchor="start">Two independent services — Node.js/Express (auth, port 5000) and Python Flask-SocketIO (detection, port 3000) — joined only by a spawned process; the browser talks to both</text>
+<line x1="48" y1="114" x2="2352" y2="114" stroke="#2A3A55" stroke-width="1"/>
+<g id="note-Dev-server">
+<rect x="70.0" y="560.0" width="468.0" height="100.0" rx="10" fill="#4DA3FF" fill-opacity="0.07"/>
+<rect x="70.0" y="560.0" width="468.0" height="100.0" rx="10" fill="none" stroke="#4DA3FF" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="84.0" y="586.0" font-size="14" font-weight="700" fill="#4DA3FF" text-anchor="start">Dev server</text>
+<text x="84.0" y="606.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="84.0" dy="0">Vite serves the client during development (port 5173 is the Vite</tspan><tspan x="84.0" dy="18">default; no port is set in vite.config.js). No proxy is configured, so</tspan><tspan x="84.0" dy="18">all URLs below are absolute.</tspan></text>
+</g>
+<g id="note-No-Node-↔-Py">
+<rect x="2000.0" y="600.0" width="352.0" height="118.0" rx="10" fill="#FBBF24" fill-opacity="0.07"/>
+<rect x="2000.0" y="600.0" width="352.0" height="118.0" rx="10" fill="none" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="2014.0" y="626.0" font-size="14" font-weight="700" fill="#FBBF24" text-anchor="start">No Node ↔ Python API</text>
+<text x="2014.0" y="646.0" font-size="13" font-weight="400" fill="#A8B3C7" text-anchor="start"><tspan x="2014.0" dy="0">Node starts Python and only logs its</tspan><tspan x="2014.0" dy="18">stdout/stderr. There is no HTTP, WebSocket or</tspan><tspan x="2014.0" dy="18">IPC link between the two services; the browser</tspan><tspan x="2014.0" dy="18">calls each directly.</tspan></text>
+</g></g>
+<g id="layer-8-legend"><g id="legend">
+<rect x="2000.0" y="140.0" width="352.0" height="208.0" rx="10" fill="#121B2F" fill-opacity="0.95" stroke="#2A3A55" stroke-width="1.2"/>
+<text x="2016.0" y="167.0" font-size="14" font-weight="700" fill="#F1F5F9" text-anchor="start">Legend</text>
+<line x1="2016.0" y1="190" x2="2066.0" y2="190" stroke="#4DA3FF" stroke-width="2.4" stroke-dasharray="12 5"/>
+<path d="M2060.0,185 L2068.0,190 L2060.0,195 Z" fill="#4DA3FF"/>
+<text x="2080.0" y="194.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">HTTP / REST</text>
+<line x1="2016.0" y1="216" x2="2066.0" y2="216" stroke="#38D9E6" stroke-width="3.6" stroke-dasharray="1 6" stroke-linecap="round"/>
+<path d="M2060.0,211 L2068.0,216 L2060.0,221 Z" fill="#38D9E6"/>
+<text x="2080.0" y="220.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Socket.IO events</text>
+<line x1="2016.0" y1="242" x2="2066.0" y2="242" stroke="#8AA0C0" stroke-width="1.9" stroke-dasharray="3 4"/>
+<path d="M2060.0,237 L2068.0,242 L2060.0,247 Z" fill="#8AA0C0"/>
+<text x="2080.0" y="246.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Spawn / control</text>
+<line x1="2016.0" y1="268" x2="2066.0" y2="268" stroke="#4DA3FF" stroke-width="2.4" stroke-dasharray="10 3 2 3"/>
+<path d="M2060.0,263 L2068.0,268 L2060.0,273 Z" fill="#4DA3FF"/>
+<text x="2080.0" y="272.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">JWT-protected call</text>
+<line x1="2016.0" y1="294" x2="2066.0" y2="294" stroke="#A78BFA" stroke-width="2.2" stroke-dasharray="2 4"/>
+<path d="M2060.0,289 L2068.0,294 L2060.0,299 Z" fill="#A78BFA"/>
+<text x="2080.0" y="298.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Artifact loading</text>
+<line x1="2016.0" y1="320" x2="2066.0" y2="320" stroke="#38D9E6" stroke-width="2.4"/>
+<path d="M2060.0,315 L2068.0,320 L2060.0,325 Z" fill="#38D9E6"/>
+<text x="2080.0" y="324.0" font-size="12.5" font-weight="400" fill="#A8B3C7" text-anchor="start">Internal data flow</text>
+</g></g>
+<g id="layer-9-footer-metadata"><text x="48.0" y="1524.0" font-size="12" font-weight="400" fill="#A8B3C7" text-anchor="start" opacity="0.85">IDS Architecture Documentation  ·  source: anupamkr1708/Intrusion-Detection-System @ 2a83b56 (2026-06-02)  ·  derived from a source-code audit of the repository</text>
+<text x="2352.0" y="1524.0" font-size="12" font-weight="400" fill="#A8B3C7" text-anchor="end" opacity="0.85">Diagram 4 of 7  ·  ids-backend-service-architecture</text></g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjMThlNGY4Ny01ZDdlLTQ3NjYtOTVkZC05MjRlZDczZWJjZTcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIDc52M/OqM399OoO68IpdcAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowZGE0NzkyNC1mMDI4LTQwNTctYjBkNC05YTU1MjczNzEyYzdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoGs3Qeke1NJLeH4D7j2tbQgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggroeXyJWJpn965dYmuIaDEn3eMEuhd9zwSaK3qKgzsfSkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMTrgxWVlMdJMMe6p1+V17MAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBqsfesW4ngK+ctGBBHjO3JakpcoqNZ0xsF47FKAsSmgZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GYjtZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmMxOGU0Zjg3LTVkN2UtNDc2Ni05NWRkLTkyNGVkNzNlYmNlNy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmY0OTVlNmQ3LTQxZjYtNDYyNS1hNDEzLWVjNmRjMmE5NTEzYnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCuh5fIlYmmf3rl1ia4hoMSfd4wS6F33PBJoreoqDOx9KJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggPpicND17PAfcCu3DDFtePfzzBEtFrYtfBQdXevl351yiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggbHhb6VXFPBEh1WrGBsM85qY0XI49jHx2BsIiby+ZQKF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBpOXo1zK77HUTSjntwTitnj70eh0xRGEfOet6MVvRdf4yoBmskOSEcuZbYnJ/afYAxNr+pt9/uLB//fEyMrroM=</c2pa:manifest></metadata></svg>
