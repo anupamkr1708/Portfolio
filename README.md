@@ -48,13 +48,7 @@ ffmpeg -i input.mp4 -c:v libx264 -crf 29 -preset slow -pix_fmt yuv420p -c:a aac 
 
 Slots without a file show placeholders in `npm run dev` and are **hidden in production**. Set `NEXT_PUBLIC_SHOW_PLACEHOLDERS=true` to show them on a preview deploy. Once several videos are in the repo, consider hosting them on Cloudflare Stream, Vimeo, or unlisted YouTube.
 
-## Before you deploy
 
-1. **Confirm the bracketed numbers.** The résumé shows `[91]%`, `[0.85]` and `[120]` in square brackets for the insolvency-law RAG. They are used as written (marked `CONFIRM` in `experience.ts` and `results.ts`). Verify them and remove the brackets from `public/resume.pdf`.
-2. **Check the email address** in `profile.ts` against the one on the résumé.
-3. **Keep the résumé and site consistent.** The résumé says "Independent AI Engineer (Contract)"; the hero and Experience say "Founder, Nupryx AI".
-4. **AetherCV faithfulness:** the résumé says 0.76 and the repository README says 0.75. Use whichever your evaluation run produced.
-5. Set `NEXT_PUBLIC_SITE_URL` in Vercel if you add a custom domain (canonical URL, sitemap, social card).
 
 ## Design notes
 
